@@ -18,7 +18,7 @@ export const NAV_LINKS = [
   { name: 'Works', href: '/works' },
   { name: 'Team', href: '/team' },
   { name: 'Contact', href: '/contact' },
-  { name: 'Careers', href: '/careers' },
+  // { name: 'Careers', href: '/careers' },
 ];
 
 export const GOOGLE_SHEETS_CONFIG = {
