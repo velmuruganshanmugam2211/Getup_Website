@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#0c0d0c] text-white pt-20 pb-12 border-t border-neutral-800/80 relative overflow-hidden font-poppins">
+    <footer className="bg-[#0c0d0c] text-white pt-20 pb-12 border-t border-neutral-800/80 relative overflow-hidden">
       {/* Subtle Background Glows */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#008000]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-10 w-96 h-96 bg-[#008000]/8 rounded-full blur-3xl pointer-events-none" />

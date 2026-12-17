@@ -29,7 +29,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         </div>
       )}
       <h2 className={cn(
-        'text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.15]',
+        'text-section-heading',
         dark ? 'text-white' : 'text-[#111111]'
       )}>
         {title}{' '}

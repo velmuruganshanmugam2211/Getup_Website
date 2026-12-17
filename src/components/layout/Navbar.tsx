@@ -64,9 +64,9 @@ export const Navbar: React.FC = () => {
                     key={link.name}
                     to={link.href}
                     className={cn(
-                      'px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 relative whitespace-nowrap',
+                      'px-4 py-1.5 text-[15px] font-semibold rounded-full transition-all duration-200 relative whitespace-nowrap',
                       isActive
-                        ? 'bg-white text-[#008000] font-semibold shadow-xs border border-[#E5E7E5]'
+                        ? 'bg-white text-[#008000] shadow-xs border border-[#E5E7E5]'
                         : 'text-[#333333] hover:text-[#008000] hover:bg-white/60'
                     )}
                   >

@@ -1,12 +1,12 @@
 /**
  * GETUP DESIGN SYSTEM (GDS) v1.0
  * Typography Tokens
- * Primary Font: Montserrat
+ * Primary Font: Manrope
  */
 
 export const fontFamily = {
-  sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'].join(', '),
-  mono: ['JetBrains Mono', 'Fira Code', 'monospace'].join(', '),
+  sans: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'].join(', '),
+  mono: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'].join(', '),
 } as const;
 
 export const fontWeight = {

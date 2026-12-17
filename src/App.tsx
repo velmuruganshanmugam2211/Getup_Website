@@ -31,7 +31,7 @@ export const App: React.FC = () => {
           <Route
             path="*"
             element={
-              <div className="flex flex-col min-h-screen bg-white text-[#111111] font-poppins antialiased selection:bg-[#008000] selection:text-white">
+              <div className="flex flex-col min-h-screen bg-white text-[#111111] antialiased selection:bg-[#008000] selection:text-white">
                 <Navbar />
                 <div className="flex-grow">
                   <Routes>
@@ -42,7 +42,8 @@ export const App: React.FC = () => {
                     <Route path="/works" element={<Works />} />
                     <Route path="/case-study/siva-biryani" element={<SivaBiryaniCaseStudy />} />
                     <Route path="/team" element={<Team />} />
-                    <Route path="/contact" element={<Contact />} />`n                    <Route path="/careers" element={<Careers />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/careers" element={<Careers />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </div>
