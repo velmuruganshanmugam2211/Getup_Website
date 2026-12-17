@@ -56,9 +56,6 @@ export const TrustSection: React.FC = () => {
                 <div className="text-xs text-[#777777] truncate font-medium">
                   {client.industry}
                 </div>
-                <div className="text-[11px] font-semibold text-[#008000] mt-0.5">
-                  {client.metric}
-                </div>
               </div>
             </div>
           ))}

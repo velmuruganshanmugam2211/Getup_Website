@@ -149,50 +149,6 @@ export const Hero: React.FC = () => {
                 <span>Fast 48-Hour Sprint</span>
               </div>
             </motion.div>
-
-            {/* 4-Card Bento Stat Row */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="pt-6 border-t border-[#E5E7E5] grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl"
-            >
-              <div className="bg-white p-3.5 rounded-2xl border border-[#E5E7E5] shadow-2xs">
-                <div className="flex items-center space-x-2 text-[#008000] mb-1">
-                  <TrendingUp className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">REACH</span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-[#111111]">2.39L+</div>
-                <div className="text-[11px] text-[#6B7280]">Campaign Reach</div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-2xl border border-[#E5E7E5] shadow-2xs">
-                <div className="flex items-center space-x-2 text-[#008000] mb-1">
-                  <Sparkles className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">PEAK ROAS</span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-[#008000]">10.4x</div>
-                <div className="text-[11px] text-[#6B7280]">Meta Ads ROAS</div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-2xl border border-[#E5E7E5] shadow-2xs">
-                <div className="flex items-center space-x-2 text-[#008000] mb-1">
-                  <Eye className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">VIEWS</span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-[#111111]">2.64L+</div>
-                <div className="text-[11px] text-[#6B7280]">Video Views</div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-2xl border border-[#E5E7E5] shadow-2xs">
-                <div className="flex items-center space-x-2 text-[#008000] mb-1">
-                  <Users className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">CLIENTS</span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-[#111111]">7+</div>
-                <div className="text-[11px] text-[#6B7280]">Active Brands</div>
-              </div>
-            </motion.div>
           </div>
 
           {/* Right Column: Clean Organic 3D Floating Hero Showcase */}
