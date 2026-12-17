@@ -101,7 +101,7 @@ export const DesignSystemPage: React.FC = () => {
   const navItems = [
     { id: 'brand', label: 'Brand & Identity', icon: Sparkles },
     { id: 'colors', label: 'Color Architecture', icon: Palette },
-    { id: 'typography', label: 'Typography (Montserrat)', icon: Type },
+    { id: 'typography', label: 'Typography (Manrope)', icon: Type },
     { id: 'spacing-radius', label: 'Spacing & Elevation', icon: Sliders },
     { id: 'buttons', label: 'Button System', icon: Layers },
     { id: 'inputs', label: 'Input & Form System', icon: Sliders },
@@ -115,7 +115,7 @@ export const DesignSystemPage: React.FC = () => {
   ];
 
   const sampleTableData = [
-    { id: 1, name: 'Siva Biryani Campaign', platform: 'Meta Ads', reach: '2,39,000', ctr: '3.4%', status: 'Active' },
+    { id: 1, name: 'Senthur Agency Festive', platform: 'Meta Ads', reach: '2,80,000', ctr: '3.9%', status: 'Active' },
     { id: 2, name: 'Vigneshwara Interiors', platform: 'Google Ads', reach: '84,500', ctr: '4.8%', status: 'Completed' },
     { id: 3, name: 'Balaji Catering Reels', platform: 'Instagram', reach: '4,10,000', ctr: '6.2%', status: 'Active' },
     { id: 4, name: 'Extreme Gym Fitness Hub', platform: 'Performance Max', reach: '1,12,000', ctr: '2.9%', status: 'Pending' },
@@ -230,7 +230,7 @@ export const DesignSystemPage: React.FC = () => {
             </h1>
             <p className="text-base sm:text-lg text-[var(--gds-color-text-secondary)] max-w-3xl leading-relaxed">
               Derived directly from the verified brand identity of <strong>Getup Digital Solution</strong>. 
-              GDS formalizes our primary green (#008000), Montserrat typography, subtle card elevations, 
+              GDS formalizes our primary green (#008000), Manrope typography, subtle card elevations, 
               and accountable digital craftsmanship into a reusable single source of truth.
             </p>
 
@@ -362,7 +362,7 @@ export const DesignSystemPage: React.FC = () => {
                 <span className="text-xs text-[var(--gds-color-text-muted)] font-mono">GDS-TYPO-03</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--gds-color-text-primary)]">
-                Montserrat Font Hierarchy
+                Manrope Font Hierarchy
               </h2>
               <p className="text-sm text-[var(--gds-color-text-muted)] mt-1">
                 Standardized type scale with defined rem sizing, line heights, and letter spacing.
@@ -687,10 +687,10 @@ export const DesignSystemPage: React.FC = () => {
 
               {/* Stat Card */}
               <StatCard
-                label="Campaign Reach"
-                value="2.39L+"
-                change="+184%"
-                subtext="Verified audit for Siva Biryani Meta Campaign"
+                label="Festive Reach"
+                value="2.8L+"
+                change="+142%"
+                subtext="Multi-platform campaign reach for Senthur Agency"
                 icon={Users}
               />
 
@@ -717,15 +717,15 @@ export const DesignSystemPage: React.FC = () => {
               </h4>
               <div className="max-w-md">
                 <ProjectCard
-                  title="Siva Biryani Erode Meta Expansion"
-                  category="RESTAURANT GROWTH"
-                  image="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
-                  results="Scaled footfalls across Erode with targeted geo-radius Meta video ads."
+                  title="Vigneshwara Interiors Lead Growth"
+                  category="INTERIOR DESIGN"
+                  image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+                  results="Scaled homeowner inquiries across regional markets with targeted Meta campaigns."
                   metrics={[
-                    { label: 'Unique Reach', value: '2.39L+' },
-                    { label: 'Active Creatives', value: '6 Ads' },
+                    { label: 'Client Inquiries', value: '4.2x' },
+                    { label: 'Lead Pipeline', value: 'Active' },
                   ]}
-                  href="/case-study/siva-biryani"
+                  href="/clients"
                 />
               </div>
             </div>
@@ -973,7 +973,7 @@ export const DesignSystemPage: React.FC = () => {
                 <Avatar name="Dhanush" size="sm" status="online" />
                 <Avatar name="Rohit" size="md" status="away" />
                 <Avatar name="Getup Creative" size="lg" status="online" />
-                <Avatar name="Siva Biryani" size="xl" status="busy" />
+                <Avatar name="Balaji" size="xl" status="busy" />
 
                 <div className="pl-4 border-l border-[var(--gds-color-border-subtle)]">
                   <AvatarGroup max={4} size="md">
@@ -1109,7 +1109,7 @@ export const DesignSystemPage: React.FC = () => {
                 <div className="p-4 rounded-xl bg-[var(--gds-color-background-secondary)] border border-[var(--gds-color-border)]">
                   <div className="text-xs font-mono font-bold text-[#008000]">LEVEL 1</div>
                   <div className="font-extrabold text-sm text-[var(--gds-color-text-primary)] mt-1">GETUP BRAND</div>
-                  <div className="text-[11px] text-[var(--gds-color-text-muted)] mt-1">#008000 • Montserrat</div>
+                  <div className="text-[11px] text-[var(--gds-color-text-muted)] mt-1">#008000 • Manrope</div>
                 </div>
                 <div className="flex items-center justify-center text-[var(--gds-color-text-muted)] font-bold">→</div>
                 <div className="p-4 rounded-xl bg-[var(--gds-color-background-secondary)] border border-[var(--gds-color-border)]">

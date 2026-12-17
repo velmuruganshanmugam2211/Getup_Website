@@ -7,23 +7,23 @@ import { Button } from '../common/Button';
 export const ResultsSection: React.FC = () => {
   const metrics = [
     {
-      value: '2.39L+',
-      label: 'Targeted Reach',
-      description: 'Unique people reached across focused hyper-local & regional Meta campaigns.',
+      value: '4.2x',
+      label: 'Client Inquiries',
+      description: 'Targeted lead generation funnels built for regional architecture and service brands.',
       icon: Users,
       highlight: true
     },
     {
-      value: '2.64L+',
-      label: 'Engaged Views',
-      description: 'High-retention impressions on promotional brand reels & direct ad creatives.',
+      value: '2.8L+',
+      label: 'Festive Reach',
+      description: 'Multi-platform seasonal promotional reach across regional brand campaigns.',
       icon: Eye,
       highlight: false
     },
     {
-      value: '10.4x',
-      label: 'Peak Campaign ROAS',
-      description: 'Return on ad spend generated for targeted food & retail promotional spikes.',
+      value: '100%',
+      label: 'Ad Spend Transparency',
+      description: 'Direct client ownership of Meta and Google Ads accounts with weekly reporting.',
       icon: TrendingUp,
       highlight: true
     },
@@ -59,8 +59,8 @@ export const ResultsSection: React.FC = () => {
           </div>
 
           <div className="mt-6 md:mt-0">
-            <Button href="/case-study/siva-biryani" variant="outline" size="md" className="!border-neutral-700 !text-white hover:!border-[#008000]" showArrow arrowType="up-right">
-              View Detailed Proof Case
+            <Button href="/works" variant="outline" size="md" className="!border-neutral-700 !text-white hover:!border-[#008000]" showArrow arrowType="up-right">
+              Explore Our Portfolio
             </Button>
           </div>
         </div>

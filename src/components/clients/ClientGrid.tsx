@@ -1,8 +1,7 @@
 import React from 'react';
 import { Container } from '../common/Container';
 import { clientData } from '../../data/clientData';
-import { ArrowUpRight, TrendingUp, Sparkles, Building2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, TrendingUp, Building2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const ClientGrid: React.FC = () => {
@@ -100,19 +99,6 @@ export const ClientGrid: React.FC = () => {
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
-
-                {client.id === 'siva-biryani' && (
-                  <Link
-                    to="/case-study/siva-biryani"
-                    className="mt-3 flex items-center justify-between text-xs font-bold text-[#008000] hover:underline px-1"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      View Siva Biryani Case Study
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                )}
               </div>
             </motion.div>
           ))}

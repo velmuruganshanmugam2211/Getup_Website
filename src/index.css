@@ -60,11 +60,11 @@
   }
 }
 
-/* Unify any legacy font utility classes to Manrope */
+/* Unify any font utility classes to Manrope */
 .font-display,
 .font-sans,
+.font-manrope,
 .font-poppins,
-.font-montserrat,
 .font-gds,
 .font-gds *,
 .font-mono {
@@ -143,10 +143,6 @@
   display: flex;
   width: max-content;
   animation: marquee 36s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }
 
 .mask-fade-x {

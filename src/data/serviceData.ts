@@ -1,7 +1,6 @@
 import type { ServiceItem } from '../types/service';
 import smImage from '../assets/images/works/SM.jpg';
 import socialMediaStackImage from '../assets/images/works/social_media_stack.png';
-import sivaBiryaniReportImage from '../assets/images/case-studies/siva_biryani_report.png';
 import influencerMarketingImage from '../assets/images/works/influencer_marketing.png';
 import aiVideosImage from '../assets/images/works/ai_videos.png';
 import balajiCateringImage from '../assets/images/works/balaji_catering.png';
@@ -53,7 +52,7 @@ export const servicesData: ServiceItem[] = [
       'Target Audience Segmentation',
       'Performance Tracking & Optimization'
     ],
-    image: sivaBiryaniReportImage,
+    image: dashboardMetricsImage,
     href: '/services#paid-advertising',
     iconName: 'Target'
   },
@@ -197,7 +196,7 @@ export const servicesData: ServiceItem[] = [
       'Conversion Rate Optimization (CRO)',
       'ROI & Attribution Analytics'
     ],
-    image: sivaBiryaniReportImage,
+    image: dashboardMetricsImage,
     href: '/services#performance-marketing-seo',
     iconName: 'TrendingUp'
   }

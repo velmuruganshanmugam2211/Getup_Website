@@ -3,14 +3,18 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
+import { FloatingContactButtons } from './components/common/FloatingContactButtons';
 
 import {
   Home,
   About,
   Services,
+  ServiceDetailPage,
   Clients,
   Works,
-  SivaBiryaniCaseStudy,
+  CaseStudiesPage,
+  BlogPage,
+  BlogArticlePage,
   Team,
   Contact,
   Careers,
@@ -38,9 +42,12 @@ export const App: React.FC = () => {
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/services" element={<Services />} />
+                    <Route path="/services/:slug" element={<ServiceDetailPage />} />
                     <Route path="/clients" element={<Clients />} />
                     <Route path="/works" element={<Works />} />
-                    <Route path="/case-study/siva-biryani" element={<SivaBiryaniCaseStudy />} />
+                    <Route path="/case-studies" element={<CaseStudiesPage />} />
+                    <Route path="/blog" element={<BlogPage />} />
+                    <Route path="/blog/:slug" element={<BlogArticlePage />} />
                     <Route path="/team" element={<Team />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/careers" element={<Careers />} />
@@ -48,6 +55,7 @@ export const App: React.FC = () => {
                   </Routes>
                 </div>
                 <Footer />
+                <FloatingContactButtons />
               </div>
             }
           />

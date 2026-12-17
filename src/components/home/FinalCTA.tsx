@@ -1,46 +1,39 @@
 import React from 'react';
+import { MessageCircle } from 'lucide-react';
 import { Container } from '../common/Container';
 import { Button } from '../common/Button';
-import { Sparkles } from 'lucide-react';
 import { BRAND_INFO } from '../../lib/constants';
 
 export const FinalCTA: React.FC = () => {
   return (
-    <section className="py-24 sm:py-32 bg-[#111111] text-white relative overflow-hidden">
-      {/* Background Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#008000]/15 rounded-full blur-3xl pointer-events-none" />
-
+    <section className="py-16 sm:py-20 bg-[#F7F8F7] border-t border-[#E2E6E2]">
       <Container>
-        <div className="relative max-w-4xl mx-auto text-center space-y-8 bg-neutral-900/60 p-8 sm:p-14 lg:p-16 rounded-3xl border border-[#008000]/30 shadow-2xl backdrop-blur-md">
-          {/* Label */}
-          <div className="inline-flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-widest text-[#008000] bg-[#008000]/20 px-4 py-1.5 rounded-full border border-[#008000]/40">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>START YOUR GROWTH JOURNEY</span>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-2.5">
+            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#008000]">
+              Start a Project
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#111312] tracking-tight">
+              Have an idea or project in mind?
+            </h2>
+            <p className="text-sm sm:text-base text-[#525A55] leading-relaxed">
+              Speak with our team about your marketing, branding, video, or web development goals.
+            </p>
           </div>
 
-          {/* Heading */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight">
-            Have an Idea or Project?
-          </h2>
-
-          {/* Supporting */}
-          <p className="text-lg sm:text-xl text-neutral-300 max-w-2xl mx-auto leading-relaxed">
-            Let's turn your idea into a brand people notice. Partner with Getup Digital Solution today.
-          </p>
-
-          {/* Hashtag badge */}
-          <div className="text-xs font-mono text-[#008000] tracking-wider uppercase">
-            {BRAND_INFO.hashtag}
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Button href="/contact" variant="primary" size="lg" showArrow>
-              Let's Grow With Getup
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Button href="/contact" variant="primary" size="lg" showArrow className="rounded-full">
+              Get a Quote
             </Button>
-            <Button href="/contact" variant="outline" size="lg" className="border-white/20 text-white hover:border-[#008000] hover:text-[#008000]">
-              Contact Us
-            </Button>
+            <a
+              href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hi%20Getup%20Digital%20Solutions,%20I'd%20like%20to%20discuss%20a%20project`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF4EA] text-[#111312] border border-[#D5DBD6] hover:border-[#008000] px-5 py-3.5 rounded-full text-sm font-semibold transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              <span>WhatsApp Us</span>
+            </a>
           </div>
         </div>
       </Container>

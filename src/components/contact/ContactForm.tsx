@@ -301,7 +301,7 @@ export const ContactForm: React.FC = () => {
             name="company"
             value={formData.company}
             onChange={handleChange}
-            placeholder="e.g. Siva Biryani / VEV Industries"
+            placeholder="e.g. Balaji Catering / VSV Interiors"
             className="w-full px-4 py-3 rounded-xl bg-[#F8FAF8] border border-[#E5E7E5] text-sm text-[#111111] focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000] transition-colors"
           />
         </div>

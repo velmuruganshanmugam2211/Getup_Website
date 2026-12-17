@@ -1,27 +1,13 @@
 import type { WorkItem } from '../types/work';
-import sivaBiryaniReportImage from '../assets/images/case-studies/siva_biryani_report.png';
 import balajiCateringImage from '../assets/images/works/balaji_catering.png';
 import socialMediaStackImage from '../assets/images/works/social_media_stack.png';
 import aiContentCatalogueImage from '../assets/images/works/ai_content_catalogue.png';
 import aiVideosImage from '../assets/images/works/ai_videos.png';
 import influencerMarketingImage from '../assets/images/works/influencer_marketing.png';
-import sivaBiryaniProofImage from '../assets/images/case-studies/siva_biryani_proof.png';
 import aiPostersImage from '../assets/images/works/ai_posters.png';
 import productCatalogueImage from '../assets/images/works/product_catalogue.png';
 
 export const workData: WorkItem[] = [
-  {
-    id: 'siva-biryani-meta-ads',
-    title: 'Siva Biryani — Meta Brand Awareness',
-    category: 'Paid Ads',
-    image: sivaBiryaniReportImage,
-    description: 'A 2-day targeted Meta ad campaign across 6 custom ad creatives delivering over 2.39 Lakh reach in Karur.',
-    client: 'Siva Biryani (Karur)',
-    year: '2026',
-    tags: ['Meta Ads', 'Paid Campaign', 'Brand Awareness', 'Karur'],
-    link: '/case-study/siva-biryani',
-    featured: true
-  },
   {
     id: 'balaji-catering-branding',
     title: 'Balaji Catering — Identity & Collateral',
@@ -76,18 +62,6 @@ export const workData: WorkItem[] = [
     year: '2026',
     tags: ['Influencer Marketing', 'Content Creator', 'Regional Reach'],
     featured: true
-  },
-  {
-    id: 'siva-biryani-proof-suite',
-    title: 'Siva Biryani — Campaign Performance Proof',
-    category: 'Paid Ads',
-    image: sivaBiryaniProofImage,
-    description: 'Ad-wise performance breakdown showing 2.64L+ total views and exceptional ROI.',
-    client: 'Siva Biryani',
-    year: '2026',
-    tags: ['Analytics', 'Meta Ads Proof', 'Campaign Results'],
-    link: '/case-study/siva-biryani',
-    featured: false
   },
   {
     id: 'ai-posters-showcase',

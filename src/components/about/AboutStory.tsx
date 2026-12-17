@@ -27,8 +27,8 @@ export const AboutStory: React.FC = () => {
                 <div className="text-xs text-[#6B7280] font-medium">Scalable Partner Brands</div>
               </div>
               <div className="p-4 rounded-xl bg-[#F6F7F5] border border-[#E5E7E5]">
-                <div className="text-2xl font-bold text-[#111111]">2.39L+</div>
-                <div className="text-xs text-[#6B7280] font-medium">Campaign Audience Reach</div>
+                <div className="text-2xl font-bold text-[#111111]">48 Hours</div>
+                <div className="text-xs text-[#6B7280] font-medium">Rapid Campaign Onboarding</div>
               </div>
             </div>
           </div>

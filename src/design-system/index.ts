@@ -4,7 +4,7 @@
  *
  * Single Source of Truth for Getup Digital Solution digital products.
  * Primary Brand Color: #008000
- * Primary Typography: Montserrat
+ * Primary Typography: Manrope
  */
 
 // Core Tokens & Themes
