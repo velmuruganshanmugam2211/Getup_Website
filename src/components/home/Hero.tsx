@@ -91,17 +91,19 @@ export const Hero: React.FC = () => {
       <HeroEnterpriseBackground />
 
       <Container className="relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           {/* Refined, Balanced Headline Size */}
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
-            className="text-[clamp(1.85rem,2.4vw+0.8rem,2.875rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] text-white"
+            className="text-[clamp(1.55rem,2.4vw+0.8rem,2.875rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] text-white"
           >
-            <span className="block text-[#00C853]">WE DON'T JUST BUILD BRANDS</span>
-            <span className="block text-white mt-1">WE BUILD BUSINESS GROWTH</span>
-          </motion.h1>
+            {/* <span className="block text-[#00C853]">WE DON'T JUST BUILD BRANDS</span>
+            <span className="block text-white mt-1">WE BUILD BUSINESS GROWTH</span> */}
+            <span className="block text-[#00C853]">WE BUILD YOUR BRAND, BOOST YOUR PRESENCE</span>
+            <span className="block text-white mt-1">AND DRIVE YOUR BUSINESS FORWARD</span>
+          </motion.h2>
 
           {/* Concise Capability Strip */}
           <motion.p
@@ -110,7 +112,7 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.08, ease: ENTERPRISE_EASE }}
             className="mt-4 text-sm sm:text-base text-neutral-300 font-medium tracking-wide"
           >
-            Marketing • Creative • Influencers • Technology
+            Marketing • Creative • Technology • Influencers
           </motion.p>
 
           {/* Action Buttons */}
