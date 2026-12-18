@@ -3,7 +3,6 @@ export { About } from './about';
 export { Services } from './services';
 export { ServiceDetailPage } from './services/ServiceDetailPage';
 export { Works } from './works';
-export { CaseStudiesPage } from './case-studies';
 export { BlogPage } from './blog';
 export { BlogArticlePage } from './blog/BlogArticlePage';
 export { ResourcesPage } from './resources';

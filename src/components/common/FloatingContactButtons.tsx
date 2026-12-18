@@ -1,7 +1,8 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { BRAND_INFO } from '../../lib/constants';
-import { WhatsAppIcon } from './BrandIcons';
+// import { WhatsAppIcon } from './BrandIcons';
+import whatsapp from "../../assets/icons/whatsapp.png"
 
 export const FloatingContactButtons: React.FC = () => {
   return (
@@ -23,9 +24,10 @@ export const FloatingContactButtons: React.FC = () => {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_6px_20px_rgba(37,211,102,0.35)] flex items-center justify-center transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+        className="w-12 h-12 rounded-full bg-[#ffffff] hover:bg-[#1FB858] text-white shadow-[0_6px_20px_rgba(37,211,102,0.35)] flex items-center justify-center transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
       >
-        <WhatsAppIcon className="w-6 h-6" />
+        {/* <WhatsAppIcon className="w-6 h-6" /> */}
+        <img src={whatsapp} alt="" />
       </a>
     </div>
   );

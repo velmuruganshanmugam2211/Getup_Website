@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { ChristmasBanner } from './components/layout/ChristmasBanner';
 import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -13,7 +14,6 @@ import {
   Services,
   ServiceDetailPage,
   Works,
-  CaseStudiesPage,
   BlogPage,
   BlogArticlePage,
   ResourcesPage,
@@ -29,6 +29,7 @@ import { ToastProvider } from './design-system';
 
 const SiteLayout: React.FC = () => (
   <div className="flex flex-col min-h-screen bg-white text-[#111312] antialiased selection:bg-[#008000] selection:text-white">
+    <ChristmasBanner />
     <TopBar />
     <Navbar />
     <div className="flex-grow">
@@ -54,10 +55,9 @@ export const App: React.FC = () => {
             <Route path={ROUTES.services} element={<Services />} />
             <Route path={ROUTES.serviceDetail} element={<ServiceDetailPage />} />
 
-            {/* Portfolio & Case Studies */}
+            {/* Portfolio */}
             <Route path={ROUTES.portfolio} element={<Works />} />
             <Route path={ROUTES.works} element={<Works />} />
-            <Route path={ROUTES.caseStudies} element={<CaseStudiesPage />} />
 
             {/* Resources & Blog */}
             <Route path={ROUTES.resources} element={<ResourcesPage />} />

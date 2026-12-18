@@ -24,6 +24,11 @@ const formatISTTime = (): string => {
 
 const TOPBAR_SOCIALS = [
   {
+    name: 'WhatsApp',
+    href: `https://wa.me/${BRAND_INFO.whatsapp}`,
+    icon: <WhatsAppIcon className="w-3.5 h-3.5" />,
+  },
+  {
     name: 'Instagram',
     href: GETUP_INSTAGRAM_URL,
     icon: <InstagramIcon className="w-3.5 h-3.5" />,

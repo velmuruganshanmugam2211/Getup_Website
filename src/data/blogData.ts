@@ -1,8 +1,3 @@
-import socialMediaStackImage from '../assets/images/works/social_media_stack.png';
-import aiVideosImage from '../assets/images/works/ai_videos.png';
-import dashboardMetricsImage from '../assets/images/hero/dashboard_metrics.png';
-import balajiCateringImage from '../assets/images/works/balaji_catering.png';
-
 export type BlogCategory =
   | 'All'
   | 'Digital Marketing'
@@ -16,8 +11,6 @@ export interface BlogArticle {
   category: Exclude<BlogCategory, 'All'>;
   date: string;
   readTime: string;
-  author: string;
-  authorRole: string;
   excerpt: string;
   image: string;
   featured?: boolean;
@@ -43,11 +36,9 @@ export const blogData: BlogArticle[] = [
     category: 'Digital Marketing',
     date: 'June 2026',
     readTime: '5 min read',
-    author: 'Dhanush',
-    authorRole: 'Operations & Marketing Lead',
     excerpt:
       'A practical breakdown of geographic targeting, multi-creative testing, and budget discipline when launching city-focused Meta ad campaigns.',
-    image: dashboardMetricsImage,
+    image: '/assets/blog/blog-digital-marketing.png?v=2',
     featured: true,
     sections: [
       {
@@ -76,11 +67,9 @@ export const blogData: BlogArticle[] = [
     category: 'Branding',
     date: 'May 2026',
     readTime: '4 min read',
-    author: 'Velmurugan',
-    authorRole: 'Creative & Design Lead',
     excerpt:
       'Strong visual hierarchy and consistent brand guidelines do more than look good—they build immediate buyer trust and improve ad click-through rates.',
-    image: balajiCateringImage,
+    image: '/assets/blog/blog-branding.png',
     sections: [
       {
         heading: 'First Impressions Happen in Milliseconds',
@@ -107,11 +96,9 @@ export const blogData: BlogArticle[] = [
     category: 'Video Production',
     date: 'May 2026',
     readTime: '4 min read',
-    author: 'Rohit',
-    authorRole: 'Networking Lead & Influencer',
     excerpt:
       'How to open promotional videos and creator collaborations with clear visual context that holds viewer attention.',
-    image: aiVideosImage,
+    image: '/assets/blog/blog-video-production.png',
     sections: [
       {
         heading: 'Lead With the Outcome or Visual Proof',
@@ -138,11 +125,9 @@ export const blogData: BlogArticle[] = [
     category: 'Web Development',
     date: 'April 2026',
     readTime: '5 min read',
-    author: 'Velmurugan',
-    authorRole: 'Creative & Design Lead',
     excerpt:
       'The structural elements every service business website needs—from clear above-the-fold positioning to mobile speed and friction-free enquiry paths.',
-    image: socialMediaStackImage,
+    image: '/assets/blog/blog-web-development.png?v=2',
     sections: [
       {
         heading: 'Clarity Above the Fold',

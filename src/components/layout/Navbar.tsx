@@ -18,7 +18,7 @@ import logoDark from '../../assets/brand/logo-dark.svg';
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [topOffset, setTopOffset] = useState(36);
+  const [topOffset, setTopOffset] = useState(68);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [prevPath, setPrevPath] = useState('');
@@ -36,7 +36,7 @@ export const Navbar: React.FC = () => {
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
     setIsScrolled(latest > 12);
-    setTopOffset(Math.max(0, 36 - latest));
+    setTopOffset(Math.max(0, 68 - latest));
 
     if (megaMenuOpen || mobileMenuOpen) {
       setIsHidden(false);

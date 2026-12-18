@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock } from 'lucide-react';
 import { PageTransition } from '../../components/layout/PageTransition';
 import { Container } from '../../components/common/Container';
 import { Button } from '../../components/common/Button';
@@ -20,42 +20,32 @@ export const BlogArticlePage: React.FC = () => {
   return (
     <PageTransition>
       <main>
-        <article className="pt-24 pb-16 bg-white border-b border-[#E2E6E2]">
+        <article className="pt-28 pb-16 sm:pt-32 bg-white border-b border-[#E2E6E2]">
           <Container>
             <div className="max-w-3xl mx-auto">
               <Link
-                to="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525A55] hover:text-[#008000] mb-8"
+                to="/resources/blog"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525A55] hover:text-[#008000] mb-8 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to All Articles</span>
               </Link>
 
               <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-                <span className="text-[#008000] font-bold uppercase">
+                <span className="rounded-full bg-[#EAF4EA] px-3 py-1 text-[#008000] font-bold uppercase tracking-wider">
                   {article.category}
                 </span>
-                <span className="text-[#525A55]">• {article.date}</span>
-                <span className="text-[#525A55] inline-flex items-center gap-1">
-                  • <Clock className="w-3.5 h-3.5" /> {article.readTime}
+                <span className="text-[#525A55] font-medium">• {article.date}</span>
+                <span className="text-[#525A55] font-medium inline-flex items-center gap-1">
+                  • <Clock className="w-3.5 h-3.5 text-[#008000]" /> {article.readTime}
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111312] tracking-tight leading-[1.18] mb-5">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111312] tracking-tight leading-[1.18] mb-8">
                 {article.title}
               </h1>
 
-              <div className="flex items-center gap-3 pb-8 mb-8 border-b border-[#E2E6E2]">
-                <div className="w-10 h-10 rounded-full bg-[#111312] text-white flex items-center justify-center font-bold text-sm">
-                  {article.author.charAt(0)}
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-[#111312]">{article.author}</div>
-                  <div className="text-xs text-[#525A55]">{article.authorRole}</div>
-                </div>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden border border-[#E2E6E2] mb-10 aspect-[16/9] bg-[#F7F8F7]">
+              <div className="rounded-2xl overflow-hidden border border-[#E2E6E2] mb-10 aspect-[16/9] bg-[#0B0F0B] shadow-sm">
                 <img
                   src={article.image}
                   alt={article.title}
@@ -63,18 +53,18 @@ export const BlogArticlePage: React.FC = () => {
                 />
               </div>
 
-              <p className="text-lg text-[#323834] leading-relaxed font-medium mb-10">
+              <p className="text-lg text-[#222624] leading-relaxed font-medium mb-10 pb-8 border-b border-[#EFF2EF]">
                 {article.excerpt}
               </p>
 
               <div className="space-y-8">
                 {article.sections.map((section) => (
                   <section key={section.heading} className="space-y-3">
-                    <h2 className="text-2xl font-bold text-[#111312]">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#111312]">
                       {section.heading}
                     </h2>
                     {section.paragraphs.map((p, i) => (
-                      <p key={i} className="text-base text-[#525A55] leading-relaxed">
+                      <p key={i} className="text-base text-[#4A524D] leading-relaxed">
                         {p}
                       </p>
                     ))}
@@ -82,7 +72,7 @@ export const BlogArticlePage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F7F8F7] border border-[#E2E6E2] space-y-4">
+              <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F7F9F6] border border-[#D4E9D4] space-y-4">
                 <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#008000]">
                   Key Takeaways
                 </div>
@@ -97,7 +87,7 @@ export const BlogArticlePage: React.FC = () => {
               </div>
 
               <div className="mt-10 pt-8 border-t border-[#E2E6E2] flex flex-wrap items-center justify-between gap-4">
-                <span className="text-sm text-[#525A55]">
+                <span className="text-sm font-medium text-[#525A55]">
                   Want to apply these strategies to your business?
                 </span>
                 <Button href="/contact" variant="primary" size="md" showArrow className="rounded-full">
@@ -108,7 +98,7 @@ export const BlogArticlePage: React.FC = () => {
           </Container>
         </article>
 
-        <section className="py-16 bg-[#F7F8F7]">
+        <section className="py-16 bg-[#F7F9F6]">
           <Container>
             <div className="max-w-3xl mx-auto">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#525A55] mb-6">
@@ -119,15 +109,28 @@ export const BlogArticlePage: React.FC = () => {
                   <Link
                     key={item.slug}
                     to={`/blog/${item.slug}`}
-                    className="bg-white border border-[#E2E6E2] hover:border-[#008000] rounded-xl p-5 transition-colors"
+                    className="group bg-white border border-[#E2E6E2] hover:border-[#008000] rounded-2xl overflow-hidden transition-all hover:shadow-md"
                   >
-                    <div className="text-xs font-bold text-[#008000] mb-1.5">
-                      {item.category}
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[#0B0F0B] border-b border-[#E2E6E2]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
                     </div>
-                    <h3 className="font-bold text-base text-[#111312] mb-2">
-                      {item.title}
-                    </h3>
-                    <div className="text-xs text-[#525A55]">{item.readTime}</div>
+                    <div className="p-5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#008000] mb-1.5">
+                        {item.category}
+                      </div>
+                      <h3 className="font-bold text-base text-[#111312] group-hover:text-[#008000] transition-colors mb-2 leading-snug">
+                        {item.title}
+                      </h3>
+                      <div className="flex items-center justify-between text-xs text-[#525A55]">
+                        <span>{item.readTime}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#008000]" />
+                      </div>
+                    </div>
                   </Link>
                 ))}
               </div>

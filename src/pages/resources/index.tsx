@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, FileText, Briefcase, ArrowUpRight } from 'lucide-react';
+import { BookOpen, FileText, ArrowUpRight } from 'lucide-react';
 import { PageTransition } from '../../components/layout/PageTransition';
 import { Container } from '../../components/common/Container';
 import { FinalCTA } from '../../components/home/FinalCTA';
@@ -23,14 +23,6 @@ const RESOURCE_HUB_CARDS = [
     count: '3 Playbooks',
     Icon: BookOpen,
   },
-  {
-    title: 'Client Case Studies',
-    description:
-      'Real client engagements across hospitality, interior architecture, fitness, retail, and B2B services.',
-    href: '/case-studies',
-    count: '6 Brand Engagements',
-    Icon: Briefcase,
-  },
 ];
 
 export const ResourcesPage: React.FC = () => {
@@ -45,7 +37,7 @@ export const ResourcesPage: React.FC = () => {
                 <span className="text-[#008000]">Business Owners.</span>
               </h1>
               <p className="text-sm sm:text-base text-[#525A55] leading-relaxed max-w-2xl">
-                Explore our articles, practical playbooks, and documented client case studies to plan your next marketing or web initiative.
+                Explore our articles and practical playbooks to plan your next marketing or web initiative.
               </p>
             </div>
           </Container>
@@ -53,7 +45,7 @@ export const ResourcesPage: React.FC = () => {
 
         <section className="py-14 sm:py-16 bg-white border-b border-[#E2E6E2]">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {RESOURCE_HUB_CARDS.map((card) => {
                 const Icon = card.Icon;
                 return (

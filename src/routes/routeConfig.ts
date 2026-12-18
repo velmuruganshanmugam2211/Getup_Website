@@ -7,7 +7,6 @@ export const ROUTES = {
   about: '/about',
   portfolio: '/portfolio',
   works: '/works',
-  caseStudies: '/case-studies',
   services: '/services',
   serviceDetail: '/services/:slug',
   resources: '/resources',

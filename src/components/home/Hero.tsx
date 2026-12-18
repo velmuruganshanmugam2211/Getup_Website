@@ -78,10 +78,10 @@ const HERO_CAPABILITIES = [
 ];
 
 const HERO_STATS = [
-  { target: 12, suffix: '+', label: 'Core services' },
-  { target: 7, suffix: '+', label: 'Active brand partners' },
-  { target: 48, suffix: 'h', label: 'Launch turnaround' },
-  { target: 100, suffix: '%', label: 'Ad spend transparency' },
+  { target: 15, suffix: '+', label: 'Digital Service' },
+  { target: 50, suffix: '+', label: 'Content Creations' },
+  { target: 20, suffix: '+', label: ' Influencer Collaborations' },
+  { target: 100, suffix: '%', label: 'Trust & Transparency' },
 ];
 
 export const Hero: React.FC = () => {
