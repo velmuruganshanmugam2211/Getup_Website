@@ -173,7 +173,7 @@ export const Hero: React.FC = () => {
             }}
           >
             <motion.div
-              animate={{ x: ['0%', '-50%'] }}
+              animate={{ x: ['-50%', '0'] }}
               transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
               className="flex w-max items-center gap-6 py-2 text-[11px] uppercase tracking-[0.16em] text-neutral-400 font-semibold"
             >
