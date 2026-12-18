@@ -1,122 +1,112 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { PageTransition } from '../../components/layout/PageTransition';
 import { Container } from '../../components/common/Container';
-import { Button } from '../../components/common/Button';
-import { ServicesCTA } from '../../components/services/ServicesCTA';
-import { SERVICE_CATEGORIES, getServicesByCategory } from '../../data/servicesCatalog';
+import { DEDICATED_SERVICES } from '../../data/servicesCatalog';
+import { WhatsAppCTA } from '../../components/services/WhatsAppCTA';
+import {
+  DownloadServiceProfile,
+  DownloadServiceProfileButton,
+} from '../../components/services/DownloadServiceProfile';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export const Services: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageTransition>
       <main>
-        {/* Overview Hero */}
-        <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-[#F7F8F7] border-b border-[#E2E6E2]">
+        {/* Services Landing Hero */}
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-[#F7F8F7] border-b border-[#E2E6E2]">
           <Container>
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#008000] mb-4">
-                <span className="w-4 h-[1.5px] bg-[#008000]" />
-                <span>Our Digital Services</span>
-              </div>
-              <h1 className="text-hero-display text-[#111312] mb-6">
-                Twelve Specialized Services Built for{' '}
-                <span className="text-[#008000]">Business Growth.</span>
+            <div className="max-w-3xl">
+              <h1 className="text-hero-display text-[#111312] mb-4">
+                EVERYTHING YOUR BUSINESS NEEDS.{' '}
+                <span className="text-[#008000]">ONE GROWING PARTNER.</span>
               </h1>
-              <p className="text-base sm:text-lg text-[#525A55] leading-relaxed max-w-3xl mb-8">
-                Explore our full capabilities across Marketing & Business Growth, Creative & Media Production, Influencer & Talent Solutions, and Technology & Automation.
+              <p className="text-sm sm:text-base text-[#525A55] leading-relaxed max-w-2xl mb-6">
+                From building your brand to reaching the right audience, creating powerful content and streamlining your business, Getup brings the right solutions together to help you grow.
               </p>
-              <Button href="/contact" variant="primary" size="lg" showArrow className="rounded-full">
-                Get a Quote
-              </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <WhatsAppCTA
+                  serviceName="360° Digital Growth & Business Solutions"
+                  label="Enquire Now"
+                />
+                <DownloadServiceProfileButton label="Download Service Profile" />
+              </div>
             </div>
           </Container>
         </section>
 
-        {/* 4 Categories & 12 Services */}
-        <section className="py-20 bg-white">
+        {/* All 12 Services Grid */}
+        <section className="py-14 sm:py-16 bg-white">
           <Container>
-            <div className="space-y-20">
-              {SERVICE_CATEGORIES.map((category) => {
-                const items = getServicesByCategory(category.key);
-                return (
-                  <div key={category.key} className="space-y-8">
-                    <div className="border-b border-[#E2E6E2] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                      <div>
-                        <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#008000] mb-2">
-                          {category.label}
-                        </div>
-                        <p className="text-sm sm:text-base text-[#525A55] max-w-2xl">
-                          {category.description}
-                        </p>
-                      </div>
-                      <span className="text-xs font-semibold text-[#525A55]">
-                        {items.length} Services
-                      </span>
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {DEDICATED_SERVICES.map((service, idx) => (
+                <motion.article
+                  key={service.slug}
+                  initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
+                  className="group bg-[#F9FAF9] hover:bg-white  hover:border-[#008000]/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-150 hover:shadow-md"
+                >
+                  <div>
+          
+                    {/* Original Extracted PDF Illustration */}
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="block aspect-[4/3] w-full rounded-xl bg-white overflow-hidden mb-5 p-4 flex items-center justify-center"
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.name}
+                        loading="lazy"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 ease-out"
+                      />
+                    </Link>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-                      {items.map((service) => (
-                        <Link
-                          key={service.slug}
-                          to={`/services/${service.slug}`}
-                          className="group flex flex-col bg-white rounded-2xl border border-[#E2E6E2] hover:border-[#008000] overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-lg"
-                        >
-                          <div className="aspect-[16/9] w-full overflow-hidden bg-[#F7F8F7] border-b border-[#E2E6E2]">
-                            <img
-                              src={service.image}
-                              alt={service.name}
-                              loading="lazy"
-                              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                            />
-                          </div>
-
-                          <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-                            <div>
-                              <div className="flex items-center justify-between mb-2.5">
-                                <span className="text-xs font-bold text-[#008000]">
-                                  SERVICE {service.number}
-                                </span>
-                                <ArrowUpRight className="w-4 h-4 text-[#525A55] group-hover:text-[#008000] transition-colors" />
-                              </div>
-
-                              <h2 className="text-xl sm:text-2xl font-bold text-[#111312] group-hover:text-[#008000] transition-colors mb-2.5">
-                                {service.name}
-                              </h2>
-
-                              <p className="text-sm text-[#525A55] leading-relaxed mb-5">
-                                {service.shortDescription}
-                              </p>
-
-                              <div className="space-y-2">
-                                {service.deliverables.slice(0, 3).map((item) => (
-                                  <div
-                                    key={item}
-                                    className="flex items-center gap-2 text-xs font-medium text-[#222624]"
-                                  >
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#008000] shrink-0" />
-                                    <span>{item}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-
-                            <div className="pt-4 border-t border-[#EFF2EF] flex items-center justify-between text-sm font-semibold text-[#008000]">
-                              <span>Explore Service Details</span>
-                              <ArrowUpRight className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
+                    {/* Title & Short Description */}
+                    <Link to={`/services/${service.slug}`}>
+                      <h2 className="text-base sm:text-lg font-bold text-[#111312] group-hover:text-[#008000] transition-colors mb-2 leading-snug">
+                        {service.name}
+                      </h2>
+                    </Link>
+                    <p className="text-xs sm:text-sm text-[#525A55] leading-relaxed mb-4">
+                      {service.shortDescription}
+                    </p> 
                   </div>
-                );
-              })}
+
+                  {/* Card CTAs: View Details & Enquire Now */}
+                  <div className="pt-4 border-t border-[#E2E6E2] flex items-center justify-between gap-2.5">
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111312] hover:text-[#008000] transition-colors"
+                    >
+                      <span>View Details</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    <WhatsAppCTA
+                      serviceName={service.name}
+                      label="Enquire Now"
+                      size="sm"
+                    />
+                  </div>
+                </motion.article>
+              ))}
             </div>
           </Container>
         </section>
 
-        <ServicesCTA />
+        {/* Dedicated Services PDF Download Section */}
+        <DownloadServiceProfile
+          headline="EXPLORE EVERYTHING WE OFFER."
+          description="Discover all the ways Getup can help your business grow. Download our complete service profile."
+          buttonLabel="DOWNLOAD OUR SERVICE PROFILE"
+        />
       </main>
     </PageTransition>
   );

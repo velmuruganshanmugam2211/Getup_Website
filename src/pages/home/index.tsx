@@ -8,7 +8,10 @@ import { ProcessSection } from '../../components/home/ProcessSection';
 import { WorksPreview } from '../../components/home/WorksPreview';
 import { ReelsShowcaseSection } from '../../components/home/ReelsShowcaseSection';
 import { ResultsSection } from '../../components/home/ResultsSection';
+import { IndustriesSection } from '../../components/home/IndustriesSection';
 import { TeamPreview } from '../../components/home/TeamPreview';
+import { ReviewsSection } from '../../components/home/ReviewsSection';
+import { TechStackSection } from '../../components/home/TechStackSection';
 import { FinalCTA } from '../../components/home/FinalCTA';
 
 export const Home: React.FC = () => {
@@ -22,8 +25,11 @@ export const Home: React.FC = () => {
         <ProcessSection />
         <WorksPreview />
         <ReelsShowcaseSection />
+        <IndustriesSection />
         <ResultsSection />
         <TeamPreview />
+        <ReviewsSection />
+        <TechStackSection />
         <FinalCTA />
       </main>
     </PageTransition>

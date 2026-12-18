@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Container } from '../common/Container';
 import { Button } from '../common/Button';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { HeroEnterpriseBackground } from './HeroEnterpriseBackground';
 
 const ENTERPRISE_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +19,7 @@ interface AnimatedCounterProps {
 const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   target,
   suffix = '',
-  duration = 2000,
+  duration = 5500,
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
@@ -42,8 +43,8 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
       if (startTime === null) startTime = now;
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Smooth quartic ease-out
-      const eased = 1 - Math.pow(1 - progress, 4);
+      // Smooth, extended quadratic ease-out for a long visible roll
+      const eased = 1 - Math.pow(1 - progress, 2);
       const current = Math.round(eased * target);
       el.textContent = `${current}${suffix}`;
 
@@ -65,6 +66,17 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   );
 };
 
+const HERO_CAPABILITIES = [
+  'Website & Web Apps',
+  'Digital Marketing',
+  'Paid Advertising',
+  'Influencer Marketing',
+  'Content Creation',
+  'Video Editing & Reels',
+  'Brand Identity',
+  'Business Automation',
+];
+
 const HERO_STATS = [
   { target: 12, suffix: '+', label: 'Core services' },
   { target: 7, suffix: '+', label: 'Active brand partners' },
@@ -73,103 +85,22 @@ const HERO_STATS = [
 ];
 
 export const Hero: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-28 pb-16 md:pt-32 md:pb-20 bg-[#050605] text-white overflow-hidden">
-      {/* Studio-Lit Folded Architectural Facet Background (#008000 / #00C853) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <svg
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 w-full h-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#080A09" />
-              <stop offset="50%" stopColor="#050605" />
-              <stop offset="100%" stopColor="#070908" />
-            </linearGradient>
-
-            <linearGradient id="satinDark1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#1B1F1D" stopOpacity="0.65" />
-              <stop offset="60%" stopColor="#0C0F0D" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#050605" stopOpacity="0" />
-            </linearGradient>
-
-            <linearGradient id="satinDark2" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1E2320" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#050605" stopOpacity="0" />
-            </linearGradient>
-
-            <linearGradient id="greenTopLeft" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#00C853" stopOpacity="0.95" />
-              <stop offset="45%" stopColor="#008000" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#031206" stopOpacity="0.1" />
-            </linearGradient>
-
-            <linearGradient id="greenBottomLeft" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#00E676" stopOpacity="0.95" />
-              <stop offset="55%" stopColor="#008000" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#031206" stopOpacity="0" />
-            </linearGradient>
-
-            <linearGradient id="greenTopRight" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00E676" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#008000" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#041207" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-
-          <rect width="1440" height="900" fill="url(#bgBase)" />
-
-          {/* Subtle Dark Folded Satin Planes */}
-          <polygon points="0,120 420,900 0,900" fill="url(#satinDark1)" />
-          <polygon points="180,0 780,900 440,900 0,210 0,0" fill="url(#satinDark2)" opacity="0.45" />
-          <polygon points="740,0 1440,560 1440,900 1060,900 480,0" fill="url(#satinDark1)" opacity="0.5" />
-
-          {/* Top-Left Sharp Emerald Wedge */}
-          <motion.g
-            animate={shouldReduceMotion ? undefined : { x: [-8, 8, -8], y: [-4, 4, -4] }}
-            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <polygon points="110,0 245,0 595,560 495,560" fill="url(#greenTopLeft)" />
-            <line x1="245" y1="0" x2="595" y2="560" stroke="#4ADE80" strokeOpacity="0.55" strokeWidth="1.5" />
-          </motion.g>
-
-          {/* Bottom-Left Sharp Emerald Wedge */}
-          <motion.g
-            animate={shouldReduceMotion ? undefined : { x: [6, -6, 6], y: [4, -4, 4] }}
-            transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <polygon points="0,685 0,835 390,900 540,900" fill="url(#greenBottomLeft)" />
-            <line x1="0" y1="685" x2="540" y2="900" stroke="#4ADE80" strokeOpacity="0.6" strokeWidth="1.5" />
-          </motion.g>
-
-          {/* Top-Right Sharp Emerald Folded Wing */}
-          <motion.g
-            animate={shouldReduceMotion ? undefined : { x: [8, -8, 8], y: [-4, 4, -4] }}
-            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <polygon points="990,0 1440,0 1440,475" fill="url(#greenTopRight)" opacity="0.85" />
-            <polygon points="990,0 1440,475 1440,360 1120,0" fill="#00C853" fillOpacity="0.4" />
-            <line x1="990" y1="0" x2="1440" y2="475" stroke="#4ADE80" strokeOpacity="0.65" strokeWidth="1.8" />
-          </motion.g>
-        </svg>
-      </div>
+    <section className="relative min-h-[82svh] lg:min-h-[86svh] flex items-center pt-24 pb-14 md:pt-28 md:pb-16 bg-[#040705] text-white overflow-hidden">
+      {/* MNC-Level Full-Canvas Kinetic Background */}
+      <HeroEnterpriseBackground />
 
       <Container className="relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           {/* Refined, Balanced Headline Size */}
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: ENTERPRISE_EASE }}
-            className="text-[clamp(2rem,3.2vw+0.75rem,3.5rem)] font-extrabold uppercase tracking-[-0.025em] leading-[1.12] text-white"
+            className="text-[clamp(1.85rem,2.4vw+0.8rem,2.875rem)] font-bold uppercase tracking-[-0.02em] leading-[1.15] text-white"
           >
-            <span className="block text-[#00C853]">Don&apos;t Let Your Business</span>
-            <span className="block text-white mt-1">Look Average Online.</span>
+            <span className="block text-[#00C853]">WE DON'T JUST BUILD BRANDS</span>
+            <span className="block text-white mt-1">WE BUILD BUSINESS GROWTH</span>
           </motion.h1>
 
           {/* Concise Capability Strip */}
@@ -192,40 +123,68 @@ export const Hero: React.FC = () => {
             <Button
               href="/contact"
               variant="primary"
-              size="lg"
+              size="md"
               showArrow
-              className="rounded-full shadow-[0_8px_30px_rgba(0,128,0,0.45)]"
+              className="rounded-full shadow-[0_8px_24px_rgba(0,128,0,0.4)]"
             >
               Get a Quote
             </Button>
             <Button
               href="/works"
               variant="outline"
-              size="lg"
+              size="md"
               className="rounded-full !bg-white/[0.04] !border-white/20 !text-white hover:!border-[#00C853] hover:!text-[#00C853]"
             >
               View Our Work
             </Button>
           </motion.div>
 
-          {/* Divider + Smooth Running Number Counters */}
+          {/* Divider + Smooth Slow-Rolling Number Counters */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22, ease: ENTERPRISE_EASE }}
-            className="mt-12 pt-9 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl mx-auto"
+            transition={{ duration: 0.55, delay: 0.1, ease: ENTERPRISE_EASE }}
+            className="mt-10 pt-8  grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto"
           >
             {HERO_STATS.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                  <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  <AnimatedCounter
+                    target={stat.target}
+                    suffix={stat.suffix}
+                    duration={5500}
+                  />
                 </div>
-                <div className="text-xs sm:text-[13px] text-neutral-400 mt-1 font-medium">
+                <div className="text-xs text-neutral-400 mt-1 font-medium">
                   {stat.label}
                 </div>
               </div>
             ))}
           </motion.div>
+
+          {/* Slow Continuous Enterprise Capability Ticker */}
+          <div
+            className="mt-10 max-w-3xl mx-auto overflow-hidden"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+            }}
+          >
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+              className="flex w-max items-center gap-6 py-2 text-[11px] uppercase tracking-[0.16em] text-neutral-400 font-semibold"
+            >
+              {[...HERO_CAPABILITIES, ...HERO_CAPABILITIES].map((item, idx) => (
+                <span key={`${item}-${idx}`} className="inline-flex items-center gap-6 shrink-0">
+                  <span className="hover:text-[#4ADE80] transition-colors">{item}</span>
+                  <span className="w-1 h-1 rounded-full bg-[#00C853]/70" />
+                </span>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </Container>
     </section>

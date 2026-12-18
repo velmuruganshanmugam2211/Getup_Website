@@ -2,8 +2,10 @@ import React from 'react';
 import { PageTransition } from '../../components/layout/PageTransition';
 import { AboutHero } from '../../components/about/AboutHero';
 import { AboutStory } from '../../components/about/AboutStory';
-import { ApproachSection } from '../../components/about/ApproachSection';
-import { PhilosophySection } from '../../components/about/PhilosophySection';
+import { CollegeMemoriesSection } from '../../components/about/CollegeMemoriesSection';
+import { JourneyTimelineSection } from '../../components/about/JourneyTimelineSection';
+import { AboutFoundersSquad } from '../../components/about/AboutFoundersSquad';
+import { AboutServicesAndValues } from '../../components/about/AboutServicesAndValues';
 import { AboutCTA } from '../../components/about/AboutCTA';
 
 export const About: React.FC = () => {
@@ -12,8 +14,10 @@ export const About: React.FC = () => {
       <main>
         <AboutHero />
         <AboutStory />
-        <ApproachSection />
-        <PhilosophySection />
+        <CollegeMemoriesSection />
+        <JourneyTimelineSection />
+        <AboutFoundersSquad />
+        <AboutServicesAndValues />
         <AboutCTA />
       </main>
     </PageTransition>

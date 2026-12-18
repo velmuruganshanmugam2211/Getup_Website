@@ -21,9 +21,9 @@ export const NAV_LINKS: NavLinkItem[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Services', href: '/services', hasMegaMenu: true },
-  { name: 'Portfolio', href: '/works' },
-  { name: 'Case Study', href: '/case-studies' },
-  { name: 'Blogs', href: '/blog' },
+  { name: 'Portfolio', href: '/portfolio' },
+  { name: 'Resources', href: '/resources' },
+  { name: 'Locations', href: '/locations' },
   { name: 'Contact', href: '/contact' },
 ];
 

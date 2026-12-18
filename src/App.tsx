@@ -1,26 +1,43 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { FloatingContactButtons } from './components/common/FloatingContactButtons';
+import { ROUTES } from './routes/routeConfig';
 
 import {
   Home,
   About,
   Services,
   ServiceDetailPage,
-  Clients,
   Works,
   CaseStudiesPage,
   BlogPage,
   BlogArticlePage,
+  ResourcesPage,
+  EbooksPage,
+  LocationsPage,
+  LocationDetailPage,
   Team,
   Contact,
   Careers,
-  DesignSystemPage,
+  NotFoundPage,
 } from './pages';
 import { ToastProvider } from './design-system';
+
+const SiteLayout: React.FC = () => (
+  <div className="flex flex-col min-h-screen bg-white text-[#111312] antialiased selection:bg-[#008000] selection:text-white">
+    <TopBar />
+    <Navbar />
+    <div className="flex-grow">
+      <Outlet />
+    </div>
+    <Footer />
+    <FloatingContactButtons />
+  </div>
+);
 
 export const App: React.FC = () => {
   return (
@@ -28,37 +45,40 @@ export const App: React.FC = () => {
       <Router>
         <ScrollToTop />
         <Routes>
-          {/* Standalone Design System Documentation & Live Showcase Portal */}
-          <Route path="/design-system" element={<DesignSystemPage />} />
+          {/* Main Getup Digital Solutions Multi-Page Layout */}
+          <Route element={<SiteLayout />}>
+            <Route path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.about} element={<About />} />
 
-          {/* Core Getup Digital Solution Pages */}
-          <Route
-            path="*"
-            element={
-              <div className="flex flex-col min-h-screen bg-white text-[#111111] antialiased selection:bg-[#008000] selection:text-white">
-                <Navbar />
-                <div className="flex-grow">
-                  <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/services" element={<Services />} />
-                    <Route path="/services/:slug" element={<ServiceDetailPage />} />
-                    <Route path="/clients" element={<Clients />} />
-                    <Route path="/works" element={<Works />} />
-                    <Route path="/case-studies" element={<CaseStudiesPage />} />
-                    <Route path="/blog" element={<BlogPage />} />
-                    <Route path="/blog/:slug" element={<BlogArticlePage />} />
-                    <Route path="/team" element={<Team />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/careers" element={<Careers />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                  </Routes>
-                </div>
-                <Footer />
-                <FloatingContactButtons />
-              </div>
-            }
-          />
+            {/* Services */}
+            <Route path={ROUTES.services} element={<Services />} />
+            <Route path={ROUTES.serviceDetail} element={<ServiceDetailPage />} />
+
+            {/* Portfolio & Case Studies */}
+            <Route path={ROUTES.portfolio} element={<Works />} />
+            <Route path={ROUTES.works} element={<Works />} />
+            <Route path={ROUTES.caseStudies} element={<CaseStudiesPage />} />
+
+            {/* Resources & Blog */}
+            <Route path={ROUTES.resources} element={<ResourcesPage />} />
+            <Route path={ROUTES.resourcesBlog} element={<BlogPage />} />
+            <Route path={ROUTES.resourcesEbooks} element={<EbooksPage />} />
+            <Route path={ROUTES.resourcesArticle} element={<BlogArticlePage />} />
+            <Route path={ROUTES.blog} element={<BlogPage />} />
+            <Route path={ROUTES.blogArticle} element={<BlogArticlePage />} />
+
+            {/* Locations */}
+            <Route path={ROUTES.locations} element={<LocationsPage />} />
+            <Route path={ROUTES.locationDetail} element={<LocationDetailPage />} />
+
+            {/* Company & Contact */}
+            <Route path={ROUTES.team} element={<Team />} />
+            <Route path={ROUTES.careers} element={<Careers />} />
+            <Route path={ROUTES.contact} element={<Contact />} />
+
+            {/* Explicit 404 Not Found Page */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Routes>
       </Router>
     </ToastProvider>
@@ -66,4 +86,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-

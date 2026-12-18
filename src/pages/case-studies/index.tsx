@@ -10,31 +10,31 @@ export const CaseStudiesPage: React.FC = () => {
   return (
     <PageTransition>
       <main>
-        <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-[#F7F8F7] border-b border-[#E2E6E2]">
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-[#F7F8F7] border-b border-[#E2E6E2]">
           <Container>
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#008000] mb-4">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#008000] mb-3.5">
                 <span className="w-4 h-[1.5px] bg-[#008000]" />
                 <span>Client Case Studies</span>
               </div>
-              <h1 className="text-hero-display text-[#111312] mb-5">
+              <h1 className="text-hero-display text-[#111312] mb-4">
                 Real Client Engagements &{' '}
                 <span className="text-[#008000]">Measured Outcomes.</span>
               </h1>
-              <p className="text-base sm:text-lg text-[#525A55] leading-relaxed max-w-3xl">
+              <p className="text-sm sm:text-base text-[#525A55] leading-relaxed max-w-2xl">
                 Explore how we partner with businesses across catering, interior architecture, fitness, retail, and B2B services to build brand equity and drive measurable growth.
               </p>
             </div>
           </Container>
         </section>
 
-        <section className="py-20 bg-white">
+        <section className="py-14 sm:py-16 bg-white">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {clientData.map((client) => (
                 <div
                   key={client.id}
-                  className="bg-[#F7F8F7] border border-[#E2E6E2] hover:border-[#008000]/50 rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-colors"
+                  className="bg-[#F7F8F7] border border-[#E2E6E2] hover:border-[#008000]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-6">

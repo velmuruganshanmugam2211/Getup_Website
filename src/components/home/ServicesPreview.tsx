@@ -44,33 +44,33 @@ const BentoServiceCard: React.FC<BentoServiceCardProps> = ({
     >
       <Link
         to={`/services/${service.slug}`}
-        className="group h-full flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white border border-[#E2E6E2] shadow-2xs hover:bg-gradient-to-br hover:from-[#008000] hover:to-[#005900] hover:border-[#008000] hover:shadow-xl transition-all duration-300"
+        className="group h-full flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-[#141715] border border-white/10 hover:bg-[#008000] hover:border-[#008000] hover:shadow-xl transition-all duration-100 ease-out"
       >
         <div>
-          <div className="flex items-center justify-between mb-5">
-            <Icon className="w-7 h-7 text-[#525A55] group-hover:text-white transition-colors duration-300" />
-            <ArrowUpRight className="w-4 h-4 text-[#525A55] opacity-0 group-hover:opacity-100 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+          <div className="flex items-center justify-between mb-4">
+            <Icon className="w-6 h-6 text-[#4ADE80] group-hover:text-white transition-colors duration-100" />
+            <ArrowUpRight className="w-4 h-4 text-white/70 opacity-0 group-hover:opacity-100 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-100" />
           </div>
 
-          <h3 className="text-lg sm:text-xl font-bold text-[#111312] group-hover:text-white transition-colors duration-300 mb-2.5">
+          <h3 className="text-base sm:text-[17px] font-semibold text-white transition-colors duration-100 mb-2">
             {service.name}
           </h3>
-          <p className="text-sm text-[#525A55] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+          <p className="text-[13px] sm:text-sm text-neutral-400 group-hover:text-white/90 leading-relaxed transition-colors duration-100">
             {service.shortDescription}
           </p>
 
           {showDeliverables && (
-            <div className="mt-6 pt-5 border-t border-[#EFF2EF] group-hover:border-white/20 transition-colors duration-300">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#111312] group-hover:text-white/90 transition-colors duration-300 mb-3.5">
+            <div className="mt-6 pt-5 border-t border-white/10 group-hover:border-white/20 transition-colors duration-100">
+              <div className="text-xs font-bold uppercase tracking-wider text-neutral-300 group-hover:text-white/90 transition-colors duration-100 mb-3.5">
                 Key Deliverables
               </div>
               <ul className="space-y-2.5">
                 {service.deliverables.slice(0, 4).map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#222624] group-hover:text-white/95 font-medium transition-colors duration-300"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300 group-hover:text-white/95 font-medium transition-colors duration-100"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#008000] group-hover:text-[#4ADE80] shrink-0 mt-0.5 transition-colors duration-300" />
+                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80] group-hover:text-white shrink-0 mt-0.5 transition-colors duration-100" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -93,27 +93,32 @@ export const ServicesPreview: React.FC = () => {
   const automation = findService('automation-business-workflow-solutions');
 
   return (
-    <section className="py-20 sm:py-24 bg-[#F7F8F7] border-b border-[#E2E6E2]">
+    <section className="py-14 sm:py-16 lg:py-20 bg-[#0B0D0C] text-white border-b border-white/10">
       <Container>
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-5">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#008000] mb-3">
-              <span className="w-4 h-[1.5px] bg-[#008000]" />
-              <span>Core Capabilities</span>
-            </div>
-            <h2 className="text-section-heading text-[#111312]">
+            <h2 className="text-section-heading text-white">
               Full-Stack Digital Growth Services
             </h2>
-            <p className="mt-3 text-base text-[#525A55] leading-relaxed">
-              Strategy, creative production, influencer reach, and custom technology unified into one accountable growth partner.
-            </p>
           </div>
 
-          <Button href="/services" variant="outline" size="md" showArrow arrowType="up-right" className="shrink-0">
+          <Button
+            href="/services"
+            variant="outline"
+            size="sm"
+            showArrow
+            arrowType="up-right"
+            className="shrink-0 !border-white/20 !text-white hover:!border-[#00C853] hover:!text-[#00C853] hover:!bg-white/[0.04]"
+          >
             View All 12 Services
           </Button>
         </div>
+
+        <p className="mb-9 max-w-3xl text-sm sm:text-[15px] text-neutral-400 leading-relaxed">
+          Getup Digital Solutions provides end-to-end digital solutions. We create websites, mobile apps, digital marketing strategies, brands, and software solutions for our customers in order to improve their efficiency, enhance their online visibility, and achieve sustainable growth through our advanced technologies.
+        </p>
+
 
         {/* Top Asymmetric Bento Grid (3 Columns) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">

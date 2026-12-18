@@ -1,13 +1,3 @@
-import smImage from '../assets/images/works/SM.jpg';
-import socialMediaStackImage from '../assets/images/works/social_media_stack.png';
-import influencerMarketingImage from '../assets/images/works/influencer_marketing.png';
-import aiVideosImage from '../assets/images/works/ai_videos.png';
-import balajiCateringImage from '../assets/images/works/balaji_catering.png';
-import aiContentCatalogueImage from '../assets/images/works/ai_content_catalogue.png';
-import dashboardMetricsImage from '../assets/images/hero/dashboard_metrics.png';
-import productCatalogueImage from '../assets/images/works/product_catalogue.png';
-import aiPostersImage from '../assets/images/works/ai_posters.png';
-
 export type ServiceCategoryKey =
   | 'marketing-business-growth'
   | 'creative-media-production'
@@ -35,6 +25,7 @@ export interface DedicatedServiceData {
   process: { step: string; title: string; description: string }[];
   benefits: string[];
   faqs: { question: string; answer: string }[];
+  relatedSlugs: [string, string, string];
   relatedWorkCategories: string[];
 }
 
@@ -61,610 +52,647 @@ export const SERVICE_CATEGORIES: ServiceCategoryGroup[] = [
     key: 'technology-automation',
     label: 'TECHNOLOGY & AUTOMATION',
     description:
-      'Modernize operations with high-converting websites, custom web apps, and automated business workflows.',
+      'Build fast web platforms and automate lead capture, follow-ups, and business workflows.',
   },
 ];
 
-export const DEDICATED_SERVICES: DedicatedServiceData[] = [
-  // COLUMN 1: MARKETING & BUSINESS GROWTH
+const STANDARD_PROCESS = [
   {
-    slug: 'digital-marketing-social-media-management',
+    step: '01',
+    title: 'Understand Your Requirements',
+    description:
+      'We listen to your business goals, target audience, and current challenges to define clear objectives.',
+  },
+  {
+    step: '02',
+    title: 'Plan the Right Solution',
+    description:
+      'We structure a tailored execution plan, deliverables, and creative direction aligned with your business.',
+  },
+  {
+    step: '03',
+    title: 'Create & Execute',
+    description:
+      'Our specialists design, produce, build, or launch your solution with attention to detail.',
+  },
+  {
+    step: '04',
+    title: 'Review & Refine',
+    description:
+      'We share drafts, review progress with you, and refine every element based on feedback.',
+  },
+  {
+    step: '05',
+    title: 'Deliver & Support',
+    description:
+      'We complete final delivery and provide ongoing coordination and support as your business grows.',
+  },
+];
+
+export const WHY_CHOOSE_GETUP_PDF: string[] = [
+  'One partner for multiple digital, creative and business support needs.',
+  'Creative execution combined with practical business objectives.',
+  'Flexible solutions for new creators, growing businesses and established brands.',
+  'Services can be selected individually or combined into a tailored package.',
+  'Clear deliverables, coordinated communication and a focus on measurable outcomes.',
+];
+
+export const WHO_WE_WORK_WITH_PDF: string[] = [
+  'Small and medium-sized businesses',
+  'Startups, entrepreneurs and local business owners',
+  'Retailers, service providers and professional firms',
+  'Influencers, vloggers, YouTubers and beginner creators',
+  'Personal brands, coaches, consultants and public-facing professionals',
+  'Product brands, e-commerce businesses and growing teams',
+];
+
+export const DEDICATED_SERVICES: DedicatedServiceData[] = [
+  {
+    slug: 'website-development',
     number: '01',
-    name: 'Digital Marketing & Social Media Management',
-    categoryKey: 'marketing-business-growth',
-    categoryLabel: 'MARKETING & BUSINESS GROWTH',
+    name: 'Website & Web Application Development',
+    categoryKey: 'technology-automation',
+    categoryLabel: 'Technology & Automation',
     shortDescription:
-      'Build a consistent digital presence, engage your audience, and manage social platforms around measurable growth.',
+      'Business websites, portfolio websites, landing pages, e-commerce stores, and custom web applications.',
     heroSummary:
-      'We manage your brand’s social media channels end-to-end—combining structured content calendars, platform optimization, and active community engagement so your business stays visible and credible.',
+      'Build a fast, mobile-responsive digital home for your business — from portfolio and landing pages to online stores and custom customer portals.',
     valueProposition:
-      'Consistent, well-structured social channels turn casual profile visitors into warm enquiries without requiring daily effort from your internal team.',
-    image: smImage,
+      'Your website should clearly communicate what you offer, load smoothly on mobile, and make it effortless for visitors to enquire or buy.',
+    image: '/assets/services/website-development.png',
     problemsSolved: [
-      'Irregular posting schedules that make active businesses look dormant',
-      'Low organic reach and weak engagement across Instagram, Facebook, and LinkedIn',
-      'Disjointed messaging between social posts and core business offers',
-      'Lack of time internally to plan, write, publish, and respond to comments',
+      'Outdated websites that fail to build trust with new visitors',
+      'Slow pages and broken layouts on mobile devices',
+      'Lack of clear enquiry forms, WhatsApp hooks, or store setup',
     ],
     deliverables: [
-      'Monthly Content Calendar & Topic Planning',
-      'Instagram, Facebook & LinkedIn Account Management',
-      'Audience Engagement & Community Moderation',
-      'Profile Bio, Highlight & Funnel Optimization',
-      'Monthly Reach & Engagement Performance Summary',
+      'Business websites, portfolio websites and landing pages',
+      'E-commerce websites and online store setup',
+      'Custom web applications, dashboards and customer portals',
+      'Website redesign, maintenance, speed and mobile responsiveness',
+      'Domain, hosting guidance, forms and third-party integrations',
     ],
-    process: [
-      { step: '01', title: 'Channel Audit', description: 'Review current profiles, audience demographics, and competitor activity.' },
-      { step: '02', title: 'Content Planning', description: 'Build a balanced monthly calendar across education, offers, and proof.' },
-      { step: '03', title: 'Publishing & Engagement', description: 'Schedule posts at peak windows and manage comments and DMs.' },
-      { step: '04', title: 'Monthly Review', description: 'Analyze top-performing formats and refine next month’s content mix.' },
-    ],
+    process: STANDARD_PROCESS,
     benefits: [
-      'Predictable, consistent brand presence every week',
-      'Stronger trust when prospects research your business online',
-      'Clear alignment between social content and sales priorities',
+      'Mobile-responsive layouts built for modern browsers',
+      'Clean navigation and conversion-focused enquiry paths',
+      'Scalable architecture for future integrations',
+    ],
+    faqs: [
+      {
+        question: 'Can you redesign my existing business website?',
+        answer:
+          'Yes. We handle complete website redesigns, speed improvements, mobile responsiveness, and ongoing maintenance.',
+      },
+      {
+        question: 'Do you help with domain, hosting, and third-party integrations?',
+        answer:
+          'Yes. We provide domain and hosting guidance along with contact forms, WhatsApp hooks, and third-party integrations.',
+      },
+    ],
+    relatedSlugs: ['digital-marketing', 'graphic-design', 'business-automation'],
+    relatedWorkCategories: ['Branding', 'Social Media'],
+  },
+  {
+    slug: 'digital-marketing',
+    number: '02',
+    name: 'Digital Marketing & Social Media Management',
+    categoryKey: 'marketing-business-growth',
+    categoryLabel: 'Marketing & Business Growth',
+    shortDescription:
+      'Digital marketing strategy, platform-specific social content, SEO, local SEO, and lead nurturing.',
+    heroSummary:
+      'Build a consistent, credible presence across Instagram, Facebook, LinkedIn, YouTube, and Search to turn audience attention into enquiries.',
+    valueProposition:
+      'Consistent planning, platform-native content, and search visibility work together to keep your brand top of mind.',
+    image: '/assets/services/digital-marketing.png',
+    problemsSolved: [
+      'Inconsistent posting without a clear content strategy',
+      'Low local search visibility on Google and social platforms',
+      'Missed follow-ups across social media, email, and WhatsApp',
+    ],
+    deliverables: [
+      'Digital marketing strategy and campaign planning',
+      'Platform-specific content for Instagram, Facebook, LinkedIn and YouTube',
+      'Search Engine Optimisation (SEO) and local SEO',
+      'Social media optimisation, community management and reporting',
+      'Email marketing, WhatsApp campaigns and lead nurturing',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Coordinated strategy across social channels and search',
+      'Consistent brand voice and community engagement',
+      'Clear reporting and ongoing campaign refinement',
     ],
     faqs: [
       {
         question: 'Which social platforms do you manage?',
-        answer: 'We primarily manage Instagram, Facebook, LinkedIn, and YouTube Shorts depending on where your target buyers are active.',
+        answer:
+          'We create and manage platform-specific content for Instagram, Facebook, LinkedIn, and YouTube.',
       },
       {
-        question: 'Do we review content before it is published?',
-        answer: 'Yes. Every monthly content calendar and creative batch is shared for your approval prior to scheduling.',
+        question: 'Do you include SEO and WhatsApp campaigns?',
+        answer:
+          'Yes. Our service covers SEO, local SEO, email marketing, WhatsApp campaigns, and lead nurturing.',
       },
     ],
-    relatedWorkCategories: ['Social Media'],
+    relatedSlugs: ['paid-advertising', 'content-creation', 'influencer-marketing'],
+    relatedWorkCategories: ['Social Media', 'Branding'],
   },
   {
-    slug: 'paid-advertising-campaign-management',
-    number: '02',
+    slug: 'paid-advertising',
+    number: '03',
     name: 'Paid Advertising & Campaign Management',
     categoryKey: 'marketing-business-growth',
-    categoryLabel: 'MARKETING & BUSINESS GROWTH',
+    categoryLabel: 'Marketing & Business Growth',
     shortDescription:
-      'Strategic Meta and Google ad campaigns engineered for targeted reach, qualified leads, and accountable ad spend.',
+      'Meta Ads, Google Search, Display & YouTube advertising engineered for leads, traffic, and conversions.',
     heroSummary:
-      'Reach high-intent buyers with disciplined paid media management. From audience segmentation and ad creative testing to pixel tracking and bid optimization, we manage every stage of your paid campaigns.',
+      'Reach the right audience with structured Meta and Google ad campaigns backed by creative planning, copywriting, and ongoing optimisation.',
     valueProposition:
-      'Turn predictable ad budgets into measurable awareness, website traffic, and direct WhatsApp or form enquiries.',
-    image: dashboardMetricsImage,
+      'Every campaign is built around clear objectives — whether you need qualified leads, store traffic, or brand reach.',
+    image: '/assets/services/paid-advertising.png',
     problemsSolved: [
-      'Boosted posts burning budget without generating real customer enquiries',
-      'Missing or misconfigured Meta Pixel and conversion tracking',
-      'Ad fatigue from running a single creative without A/B testing',
-      'Unclear reporting that hides true cost per lead or cost per impression',
+      'Ad budgets spent without clear audience targeting',
+      'Low click-through rates from generic ad creatives and copy',
+      'Lack of structured monitoring and performance reporting',
     ],
     deliverables: [
-      'Meta Ads (Instagram & Facebook) Campaign Setup & Management',
-      'Google Search & Display Campaign Architecture',
-      'Custom Audience & Geo-Targeted Segmentation',
-      'Multi-Creative A/B Hook & Copy Testing',
-      'Conversion Tracking & Weekly Performance Reports',
+      'Meta Ads for Facebook and Instagram',
+      'Google Search, Display and YouTube advertising',
+      'Lead generation, traffic, reach and conversion campaigns',
+      'Ad creative planning, copywriting and audience targeting',
+      'Campaign monitoring, optimisation and performance reports',
     ],
-    process: [
-      { step: '01', title: 'Objective & Funnel Mapping', description: 'Align campaign goals with awareness, traffic, or lead generation.' },
-      { step: '02', title: 'Tracking & Audience Setup', description: 'Configure pixels, custom audiences, and geographic boundaries.' },
-      { step: '03', title: 'Creative Launch & Testing', description: 'Deploy multiple static and video ad variations simultaneously.' },
-      { step: '04', title: 'Bid & Budget Optimization', description: 'Scale winning ad sets and pause underperforming creatives weekly.' },
-    ],
+    process: STANDARD_PROCESS,
     benefits: [
-      'Full ownership of your Meta and Google Ads billing accounts',
-      'Lower cost per enquiry through iterative creative testing',
-      'Clear weekly visibility into spend, reach, and results',
+      'Targeted reach across Meta and Google networks',
+      'Coordinated ad copy and visual creative planning',
+      'Regular monitoring, optimisation, and performance reports',
     ],
     faqs: [
       {
-        question: 'Is ad spend paid directly to Meta or Google?',
-        answer: 'Yes. You pay ad platforms directly from your own ad account for complete transparency; our fee covers strategy, setup, creatives, and management.',
+        question: 'Which ad platforms do you run campaigns on?',
+        answer:
+          'We manage Meta Ads (Facebook and Instagram) as well as Google Search, Display, and YouTube advertising.',
       },
       {
-        question: 'How fast can campaigns go live?',
-        answer: 'Once creative assets and account access are ready, campaigns typically launch within 48 to 72 hours.',
+        question: 'Do you handle both the ad creatives and targeting?',
+        answer:
+          'Yes. We handle ad creative planning, copywriting, audience targeting, monitoring, and reporting.',
       },
     ],
-    relatedWorkCategories: ['Paid Ads'],
-  },
-  {
-    slug: 'business-promotion-local-marketing',
-    number: '03',
-    name: 'Business Promotion & Local Marketing',
-    categoryKey: 'marketing-business-growth',
-    categoryLabel: 'MARKETING & BUSINESS GROWTH',
-    shortDescription:
-      'Hyper-local promotional campaigns, seasonal offers, and regional visibility built for store footfall and local dominance.',
-    heroSummary:
-      'Win your local market first. We design and execute city-focused promotions, grand openings, festival campaigns, and Google Business Profile visibility that bring nearby customers through your doors.',
-    valueProposition:
-      'Concentrate your marketing energy where your customers actually live and shop—driving measurable local recognition and walk-ins.',
-    image: balajiCateringImage,
-    problemsSolved: [
-      'Low local awareness during store launches, events, or festive seasons',
-      'Unoptimized Google Business Profile listings missing local map searches',
-      'Generic promotions that fail to resonate with regional audiences',
-      'Fragmented print, WhatsApp, and social media offer messaging',
-    ],
-    deliverables: [
-      'Hyper-Local Geo-Targeted Promotional Campaigns',
-      'Festival, Launch & Seasonal Offer Suites',
-      'Google Business Profile & Local Map Optimization',
-      'WhatsApp Broadcast & Event Promotional Collateral',
-      'Regional Language & Cultural Messaging Alignment',
-    ],
-    process: [
-      { step: '01', title: 'Local Market Mapping', description: 'Identify high-density neighbourhoods, search terms, and local competitors.' },
-      { step: '02', title: 'Offer & Creative Packaging', description: 'Craft clear promotional hooks and localized visuals.' },
-      { step: '03', title: 'Multi-Channel Rollout', description: 'Launch across local Meta geo-fences, Google Maps, and WhatsApp.' },
-      { step: '04', title: 'Footfall & Enquiry Review', description: 'Measure local reach, direction clicks, calls, and redemptions.' },
-    ],
-    benefits: [
-      'Stronger neighbourhood and city-wide brand recall',
-      'Higher return from seasonal, wedding, and festival peaks',
-      'Coordinated offline and digital promotional visibility',
-    ],
-    faqs: [
-      {
-        question: 'Can you target specific towns or radiuses around our store?',
-        answer: 'Yes. We configure precise city and kilometer-radius targeting across Erode, Karur, Coimbatore, and surrounding Tamil Nadu regions.',
-      },
-      {
-        question: 'Do you support Tamil and English promotional creatives?',
-        answer: 'Yes. We produce bilingual or single-language creatives tailored to your local customer base.',
-      },
-    ],
-    relatedWorkCategories: ['Branding', 'Paid Ads'],
-  },
-  {
-    slug: 'sales-support-customer-engagement',
-    number: '04',
-    name: 'Sales Support & Customer Engagement',
-    categoryKey: 'marketing-business-growth',
-    categoryLabel: 'MARKETING & BUSINESS GROWTH',
-    shortDescription:
-      'Bridge the gap between marketing leads and closed sales with structured follow-up assets, catalogues, and enquiry workflows.',
-    heroSummary:
-      'Generating leads is only half the equation. We equip your sales team with high-clarity digital catalogues, WhatsApp engagement flows, pitch decks, and response systems that help convert enquiries into paying clients.',
-    valueProposition:
-      'Reduce lead drop-off and shorten sales cycles by giving prospects clear, persuasive information the moment they enquire.',
-    image: productCatalogueImage,
-    problemsSolved: [
-      'Leads going cold due to slow or inconsistent follow-up responses',
-      'Sales teams sending unstructured text instead of clear visual catalogues',
-      'Prospects asking repetitive questions about pricing, scope, and deliverables',
-      'Disorganized enquiry tracking across WhatsApp, calls, and forms',
-    ],
-    deliverables: [
-      'Digital Product & Service Catalogues (PDF & Web)',
-      'WhatsApp Enquiry & Quick-Reply Frameworks',
-      'Corporate Pitch Decks & Proposal Templates',
-      'Lead Capture Form & Sheet Integration Setup',
-      'Customer Retention & Repeat-Offer Campaigns',
-    ],
-    process: [
-      { step: '01', title: 'Sales Journey Audit', description: 'Map how prospects currently enquire and where drop-offs happen.' },
-      { step: '02', title: 'Collateral Design', description: 'Build clear catalogues, decks, and structured response scripts.' },
-      { step: '03', title: 'Channel Integration', description: 'Connect website forms, WhatsApp links, and lead sheets.' },
-      { step: '04', title: 'Conversion Tuning', description: 'Refine follow-up assets based on real sales team feedback.' },
-    ],
-    benefits: [
-      'Faster, more professional responses to every incoming enquiry',
-      'Higher lead-to-customer conversion rates',
-      'Consistent sales presentation across your entire team',
-    ],
-    faqs: [
-      {
-        question: 'Can you connect our website enquiry forms to Google Sheets or WhatsApp?',
-        answer: 'Yes. We set up automated lead logging to Google Sheets alongside direct WhatsApp handoff links.',
-      },
-      {
-        question: 'Do you design digital catalogues for WhatsApp sharing?',
-        answer: 'Yes. We create mobile-readable, lightweight PDF and visual product catalogues optimized for WhatsApp.',
-      },
-    ],
-    relatedWorkCategories: ['Branding', 'AI Content'],
-  },
-
-  // COLUMN 2: CREATIVE & MEDIA PRODUCTION
-  {
-    slug: 'content-creation-personal-branding',
-    number: '05',
-    name: 'Content Creation & Personal Branding',
-    categoryKey: 'creative-media-production',
-    categoryLabel: 'CREATIVE & MEDIA PRODUCTION',
-    shortDescription:
-      'Position founders, executives, and businesses as trusted voices through strategic content creation and storytelling.',
-    heroSummary:
-      'People buy from people they trust. We help founders and business leaders build authoritative personal brands alongside company channels—through scripted talking-head Reels, carousels, and AI-assisted content suites.',
-    valueProposition:
-      'Build lasting audience trust and inbound opportunities by turning your real industry expertise into consistent digital content.',
-    image: socialMediaStackImage,
-    problemsSolved: [
-      'Founders wanting to build an online presence but lacking time to script or plan',
-      'Generic, faceless brand pages that struggle to build personal trust',
-      'Inconsistent tone across LinkedIn, Instagram, and YouTube',
-      'Writer’s block when deciding what topics will attract ideal clients',
-    ],
-    deliverables: [
-      'Founder & Brand Content Pillar Strategy',
-      'Short-Form Video Scripting & Talking-Point Prompts',
-      'Educational Carousel & Thought-Leadership Posts',
-      'AI-Assisted Visual Content & Seasonal Creatives',
-      'Cross-Platform Content Repurposing System',
-    ],
-    process: [
-      { step: '01', title: 'Voice & Positioning', description: 'Define your core themes, audience pain points, and speaking style.' },
-      { step: '02', title: 'Script & Topic Batching', description: 'Prepare concise scripts and visual concepts for efficient recording.' },
-      { step: '03', title: 'Production & Packaging', description: 'Transform raw ideas into polished Reels, carousels, and posts.' },
-      { step: '04', title: 'Distribution & Growth', description: 'Publish consistently and double down on high-retention topics.' },
-    ],
-    benefits: [
-      'Higher inbound trust before prospects even book a call',
-      'Minimal founder time required through batched scripting',
-      'Differentiation from competitors relying on generic stock posts',
-    ],
-    faqs: [
-      {
-        question: 'How much time do founders need to spend recording each month?',
-        answer: 'With batched scripting, most founders can record a full month of short-form talking-head content in a single 2-hour session.',
-      },
-      {
-        question: 'Do you write the scripts and captions for us?',
-        answer: 'Yes. We research topics, write structured hooks and talking points, and craft platform-ready captions.',
-      },
-    ],
-    relatedWorkCategories: ['Social Media', 'AI Content'],
-  },
-  {
-    slug: 'video-editing-post-production',
-    number: '06',
-    name: 'Video Editing & Post-Production',
-    categoryKey: 'creative-media-production',
-    categoryLabel: 'CREATIVE & MEDIA PRODUCTION',
-    shortDescription:
-      'Commercial-grade editing, colour grading, sound design, and motion graphics that turn raw footage into high-retention videos.',
-    heroSummary:
-      'Transform raw clips into polished brand assets. Our post-production team specializes in retention-focused pacing, clean colour grading, audio mastering, dynamic subtitles, and motion titles for Reels, YouTube, and paid ads.',
-    valueProposition:
-      'Maximize the impact of every shoot or raw recording with editing engineered to hold viewer attention from second one.',
-    image: aiVideosImage,
-    problemsSolved: [
-      'Raw footage sitting unused because editing takes too long in-house',
-      'Low watch time caused by slow intros and flat pacing',
-      'Inconsistent audio levels, poor colour balance, or missing captions',
-      'Need for both vertical (9:16) and widescreen (16:9) deliverables',
-    ],
-    deliverables: [
-      'Instagram Reels & YouTube Shorts Editing',
-      'Commercial & Brand Promo Post-Production',
-      'Colour Grading & Audio Mastering',
-      'Motion Graphics, Lower Thirds & Kinetic Subtitles',
-      'Multi-Aspect Exports for Social & Ads Manager',
-    ],
-    process: [
-      { step: '01', title: 'Footage Intake', description: 'Organize raw clips, brand fonts, logos, and reference pacing.' },
-      { step: '02', title: 'Story Cut & Hook', description: 'Assemble the narrative structure with a strong 3-second opening.' },
-      { step: '03', title: 'Grade, Audio & Motion', description: 'Apply colour grading, sound effects, music, and clean captions.' },
-      { step: '04', title: 'Review & Final Export', description: 'Deliver crisp, platform-optimized exports after your feedback.' },
-    ],
-    benefits: [
-      'Higher average watch time and ad completion rates',
-      'Consistent, broadcast-clean visual and audio polish',
-      'Faster turnaround for ongoing weekly video schedules',
-    ],
-    faqs: [
-      {
-        question: 'Can we send raw smartphone or camera footage remotely?',
-        answer: 'Yes. Clients upload raw footage via Google Drive, and we deliver final edited cuts ready for publishing.',
-      },
-      {
-        question: 'Are revisions included in video editing projects?',
-        answer: 'Yes. Every edit includes structured revision rounds to fine-tune pacing, text overlays, and music.',
-      },
-    ],
-    relatedWorkCategories: ['Video'],
-  },
-  {
-    slug: 'professional-video-shooting-photography',
-    number: '07',
-    name: 'Professional Video Shooting & Photography',
-    categoryKey: 'creative-media-production',
-    categoryLabel: 'CREATIVE & MEDIA PRODUCTION',
-    shortDescription:
-      'On-location commercial video shoots, product photography, brand visuals, and cinematic event coverage.',
-    heroSummary:
-      'Authentic, high-resolution photography and cinema capture elevate your entire brand. From commercial product shoots and business promos to event and wedding coverage, we shoot with precision lighting and framing.',
-    valueProposition:
-      'Replace generic stock visuals with authentic, original imagery and 4K footage of your real products, team, and spaces.',
-    image: aiContentCatalogueImage,
-    problemsSolved: [
-      'Relying on low-light phone photos that undervalue premium products',
-      'Lack of original team, workspace, and product visuals for websites and ads',
-      'Unplanned shoot days that miss key promotional angles',
-      'Need for multi-camera and drone coverage for major events',
-    ],
-    deliverables: [
-      'Commercial & Product Photography Shoots',
-      'Business Promo & Brand Film Production',
-      'Corporate, Event & Wedding Photo/Video Coverage',
-      'Lighting, Framing & On-Site Creative Direction',
-      'Retouched Stills & Raw/Edited Video Deliverables',
-    ],
-    process: [
-      { step: '01', title: 'Shot List & Pre-Production', description: 'Plan locations, props, lighting setups, and required deliverables.' },
-      { step: '02', title: 'On-Site Production', description: 'Execute photography and video capture with professional gear.' },
-      { step: '03', title: 'Selection & Retouching', description: 'Curate the strongest frames and perform colour/lighting finishing.' },
-      { step: '04', title: 'Asset Library Delivery', description: 'Deliver organized high-res files for web, print, and social.' },
-    ],
-    benefits: [
-      'Authentic brand imagery that builds immediate buyer credibility',
-      'Reusable visual library across website, ads, and print',
-      'Smooth, well-directed shoot days with minimal disruption',
-    ],
-    faqs: [
-      {
-        question: 'Do you travel for on-site business shoots?',
-        answer: 'Yes. We handle shoots across Erode, Karur, Coimbatore, and surrounding regions in Tamil Nadu.',
-      },
-      {
-        question: 'Can you shoot both photos and short-form Reels in the same session?',
-        answer: 'Yes. We structure shoot days to capture both high-resolution stills and vertical video clips efficiently.',
-      },
-    ],
-    relatedWorkCategories: ['Video', 'Branding'],
-  },
-  {
-    slug: 'graphic-design-brand-identity',
-    number: '08',
-    name: 'Graphic Design & Brand Identity',
-    categoryKey: 'creative-media-production',
-    categoryLabel: 'CREATIVE & MEDIA PRODUCTION',
-    shortDescription:
-      'Logos, visual identity systems, commercial posters, product catalogues, and cohesive social media design.',
-    heroSummary:
-      'Strong design communicates professionalism before a word is read. We craft distinctive logos, typography and colour systems, promotional posters, carousels, and commercial catalogues built for both digital and print.',
-    valueProposition:
-      'Establish a cohesive visual identity that makes your business instantly recognizable across every customer touchpoint.',
-    image: aiPostersImage,
-    problemsSolved: [
-      'Outdated logos or inconsistent colours across print and social channels',
-      'Cluttered promotional posters that fail to communicate offers clearly',
-      'Lack of structured product catalogues for B2B and retail buyers',
-      'Slow turnaround on festival and campaign graphic assets',
-    ],
-    deliverables: [
-      'Logo Design & Vector Brand Marks',
-      'Brand Identity Guidelines (Colours, Typography, Usage)',
-      'Social Media Carousel & Promotional Poster Suites',
-      'Print & Digital Product Catalogues',
-      'AI-Enhanced Commercial Visuals & Packaging Mockups',
-    ],
-    process: [
-      { step: '01', title: 'Brand Discovery', description: 'Understand your market, audience expectations, and competitors.' },
-      { step: '02', title: 'Visual Direction', description: 'Develop focused logo, colour, and typography concepts.' },
-      { step: '03', title: 'Collateral Rollout', description: 'Apply the identity to posters, catalogues, and social templates.' },
-      { step: '04', title: 'Source File Handover', description: 'Deliver editable vector and print/web-ready files.' },
-    ],
-    benefits: [
-      'Immediate visual credibility with enterprise and retail customers',
-      'Cleaner ad creatives that earn higher click-through rates',
-      'Reusable design systems for faster future campaigns',
-    ],
-    faqs: [
-      {
-        question: 'What formats are included in logo and brand identity delivery?',
-        answer: 'You receive scalable vector files (SVG, PDF, AI/EPS) plus high-resolution PNG exports for web and print.',
-      },
-      {
-        question: 'Do you also design festival and seasonal offer posters?',
-        answer: 'Yes. We provide both one-off campaign suites and ongoing monthly graphic design support.',
-      },
-    ],
-    relatedWorkCategories: ['Branding', 'AI Content'],
-  },
-
-  // COLUMN 3: INFLUENCER & TALENT SOLUTIONS
-  {
-    slug: 'influencer-creator-marketing',
-    number: '09',
-    name: 'Influencer & Creator Marketing',
-    categoryKey: 'influencer-talent-solutions',
-    categoryLabel: 'INFLUENCER & TALENT SOLUTIONS',
-    shortDescription:
-      'Connect your brand with vetted regional and niche creators to drive authentic awareness, reach, and customer trust.',
-    heroSummary:
-      'Recommendations from trusted creators accelerate local and regional discovery. We manage creator shortlisting, campaign scripting, coordination, publishing, and performance tracking from start to finish.',
-    valueProposition:
-      'Tap into established regional creator audiences with natural, engaging brand integrations that feel authentic—not forced.',
-    image: influencerMarketingImage,
-    problemsSolved: [
-      'Difficulty finding genuine local creators with real audience engagement',
-      'Time wasted on creator outreach, pricing negotiation, and follow-ups',
-      'Unclear briefs leading to off-brand or ineffective promotional videos',
-      'No structured tracking of reach and views after campaigns go live',
-    ],
-    deliverables: [
-      'Vetted Creator Shortlisting & Outreach',
-      'Campaign Concepting & Script Briefs',
-      'Store Visit & Product Integration Coordination',
-      'Publishing Schedule & Deliverable Verification',
-      'Campaign Reach & Engagement Summary',
-    ],
-    process: [
-      { step: '01', title: 'Audience Mapping', description: 'Match creator demographics and language to your target buyers.' },
-      { step: '02', title: 'Creator Selection', description: 'Shortlist relevant regional and niche creators for approval.' },
-      { step: '03', title: 'Briefing & Shoot', description: 'Coordinate talking points, product delivery, or store visits.' },
-      { step: '04', title: 'Launch & Amplification', description: 'Track live performance and optionally boost top Reels via ads.' },
-    ],
-    benefits: [
-      'Rapid word-of-mouth awareness across target cities',
-      'Authentic video proof you can repurpose across social channels',
-      'Zero coordination hassle—handled end-to-end by our team',
-    ],
-    faqs: [
-      {
-        question: 'Can we run creator campaigns specifically in Erode, Karur, or Coimbatore?',
-        answer: 'Yes. Regional Tamil Nadu creator campaigns are a core strength for local food, retail, fitness, and lifestyle brands.',
-      },
-      {
-        question: 'How do you select creators?',
-        answer: 'We evaluate audience location, engagement authenticity, content quality, and brand fit—not follower count alone.',
-      },
-    ],
+    relatedSlugs: ['digital-marketing', 'content-creation', 'business-promotion'],
     relatedWorkCategories: ['Social Media', 'Video'],
   },
   {
-    slug: 'talent-models-influencer-acting',
-    number: '10',
-    name: 'Talent, Models & Influencer Acting',
+    slug: 'influencer-marketing',
+    number: '04',
+    name: 'Influencer & Creator Marketing',
     categoryKey: 'influencer-talent-solutions',
-    categoryLabel: 'INFLUENCER & TALENT SOLUTIONS',
+    categoryLabel: 'Influencer & Talent Solutions',
     shortDescription:
-      'On-camera presenters, commercial models, and acting talent for brand ads, product demos, and promotional Reels.',
+      'Influencer discovery, micro-influencer collaborations, brand ambassador campaigns, and performance tracking.',
     heroSummary:
-      'Many brands struggle to find confident on-camera faces for their own ads and product launches. We provide vetted models, presenters, and acting talent to represent your brand naturally in commercial videos and shoots.',
+      'Connect your products and services with trusted regional creators and micro-influencers who speak directly to your target audience.',
     valueProposition:
-      'Put a confident, relatable human face on your product demos and ad campaigns without needing internal staff to act on camera.',
-    image: aiVideosImage,
+      'Authentic creator-led reels and product reviews build immediate social proof and local brand awareness.',
+    image: '/assets/services/influencer-marketing.png',
     problemsSolved: [
-      'Internal team members uncomfortable appearing on camera for ads',
-      'Difficulty sourcing reliable models and presenters for product shoots',
-      'Stiff, unnatural delivery that weakens video ad performance',
-      'Separate coordination headaches between talent and production crews',
+      'Difficulty discovering and shortlisting relevant local creators',
+      'Unstructured campaign briefs and missed deliverable timelines',
+      'Low engagement from overly scripted corporate promotions',
     ],
     deliverables: [
-      'Model & Presenter Casting for Brand Shoots',
-      'Scripted Acting & Product Demonstration Reels',
-      'UGC-Style Ad Talent for Meta & YouTube Campaigns',
-      'Studio or On-Location Shoot Coordination',
-      'Commercial Usage Alignment for Paid Media',
+      'Influencer discovery, shortlisting and campaign coordination',
+      'Micro-influencer and local creator collaborations',
+      'Brand ambassador and creator partnership campaigns',
+      'Influencer-led product reviews, reels and promotional content',
+      'Campaign briefs, deliverable coordination and performance tracking',
     ],
-    process: [
-      { step: '01', title: 'Role & Brand Brief', description: 'Define the look, language, and tone needed for your campaign.' },
-      { step: '02', title: 'Talent Shortlisting', description: 'Share suitable presenter and model profiles for selection.' },
-      { step: '03', title: 'Direction & Filming', description: 'Script and direct natural, persuasive on-camera takes.' },
-      { step: '04', title: 'Post-Production', description: 'Edit footage into ready-to-run ad creatives and social Reels.' },
-    ],
+    process: STANDARD_PROCESS,
     benefits: [
-      'Natural, persuasive on-camera delivery that improves ad engagement',
-      'Single-team coordination for talent, scripting, and filming',
-      'Consistent, professional visual representation for your brand',
+      'Vetted micro-influencers and local creators aligned with your brand',
+      'End-to-end coordination from briefs to final deliverables',
+      'Authentic product reviews and high-reach reels',
     ],
     faqs: [
       {
-        question: 'Can talent act in scripted Tamil or English brand ads?',
-        answer: 'Yes. We cast presenters fluent in Tamil and English depending on your target audience.',
+        question: 'Do you coordinate the entire influencer campaign?',
+        answer:
+          'Yes. We manage discovery, shortlisting, campaign briefs, deliverable coordination, and performance tracking.',
       },
       {
-        question: 'Can you combine talent casting with video shooting and editing?',
-        answer: 'Yes. Most clients book our end-to-end package covering casting, scripting, shooting, and final ad edits.',
+        question: 'Can we work with local and regional creators?',
+        answer:
+          'Yes. We specialize in micro-influencer and local creator collaborations tailored to your market.',
       },
     ],
+    relatedSlugs: ['content-creation', 'business-promotion', 'video-photography'],
+    relatedWorkCategories: ['Social Media', 'Video'],
+  },
+  {
+    slug: 'content-creation',
+    number: '05',
+    name: 'Content Creation & Personal Branding',
+    categoryKey: 'creative-media-production',
+    categoryLabel: 'Creative & Media Production',
+    shortDescription:
+      'Content strategy, scripts, Reels, Shorts, UGC product videos, and personal branding support.',
+    heroSummary:
+      'Turn ideas into consistent, engaging short-form videos, UGC stories, and founder-led personal branding content across social platforms.',
+    valueProposition:
+      'Structured monthly content plans, sharp hooks, and authentic storytelling keep your brand visible and relatable.',
+    image: '/assets/services/content-creation.png',
+    problemsSolved: [
+      'Running out of fresh, relevant content ideas and scripts',
+      'Weak opening hooks that lose viewer attention in the first seconds',
+      'Founders and professionals lacking time to build their personal brand',
+    ],
+    deliverables: [
+      'Content strategy, ideas, scripts and monthly content plans',
+      'Instagram Reels, YouTube Shorts and social-first videos',
+      'Vlogs, lifestyle content, interviews and podcasts',
+      'UGC-style product videos, testimonials and explainer content',
+      'Captions, subtitles, hooks, thumbnails and content repurposing',
+      'Personal branding support for founders, professionals and creators',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Planned monthly content calendars and scripts',
+      'Social-first Reels, Shorts, and UGC formats',
+      'Dedicated personal branding support for founders and creators',
+    ],
+    faqs: [
+      {
+        question: 'Do you provide scripts and hooks for Reels and Shorts?',
+        answer:
+          'Yes. We handle content strategy, ideas, scripts, hooks, captions, thumbnails, and content repurposing.',
+      },
+      {
+        question: 'Is this suitable for founders and individual creators?',
+        answer:
+          'Yes. We provide dedicated personal branding support for founders, professionals, coaches, and creators.',
+      },
+    ],
+    relatedSlugs: ['video-editing', 'influencer-marketing', 'graphic-design'],
+    relatedWorkCategories: ['Video', 'Social Media'],
+  },
+  {
+    slug: 'video-editing',
+    number: '06',
+    name: 'Video Editing & Post-Production',
+    categoryKey: 'creative-media-production',
+    categoryLabel: 'Creative & Media Production',
+    shortDescription:
+      'Reels, Shorts & YouTube editing, motion graphics, colour grading, audio cleanup, and podcast edits.',
+    heroSummary:
+      'Transform raw footage into polished, high-retention videos with clean pacing, motion graphics, colour grading, and crisp audio.',
+    valueProposition:
+      'Professional post-production elevates viewer retention and makes every promotional or long-form video look cohesive.',
+    image: '/assets/services/video-editing.png',
+    problemsSolved: [
+      'Raw footage sitting unused without time or tools to edit',
+      'Inconsistent colour, muffled audio, and missing subtitles',
+      'Low retention on Reels, Shorts, and YouTube videos',
+    ],
+    deliverables: [
+      'Reels, Shorts, YouTube videos and long-form editing',
+      'Vlogs, travel films, event highlights and promotional videos',
+      'Motion graphics, titles, transitions and visual effects',
+      'Colour correction, colour grading, audio cleanup and subtitles',
+      'Podcast editing, multi-camera edits, intros and outros',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Clean pacing tailored for short-form and long-form platforms',
+      'Consistent motion graphics, titles, and brand intros/outros',
+      'Broadcast-grade colour grading and audio cleanup',
+    ],
+    faqs: [
+      {
+        question: 'Can I send raw footage from my phone or camera for editing?',
+        answer:
+          'Yes. You can share raw footage and we handle full editing, colour grading, audio cleanup, subtitles, and motion graphics.',
+      },
+      {
+        question: 'Do you edit podcasts and multi-camera shoots?',
+        answer:
+          'Yes. We handle podcast editing, multi-camera edits, event highlights, vlogs, and promotional videos.',
+      },
+    ],
+    relatedSlugs: ['content-creation', 'video-photography', 'graphic-design'],
     relatedWorkCategories: ['Video'],
   },
-
-  // COLUMN 4: TECHNOLOGY & AUTOMATION
   {
-    slug: 'website-web-application-development',
-    number: '11',
-    name: 'Website & Web Application Development',
-    categoryKey: 'technology-automation',
-    categoryLabel: 'TECHNOLOGY & AUTOMATION',
+    slug: 'video-photography',
+    number: '07',
+    name: 'Professional Video Shooting & Photography',
+    categoryKey: 'creative-media-production',
+    categoryLabel: 'Creative & Media Production',
     shortDescription:
-      'High-speed business websites, conversion-focused landing pages, e-commerce storefronts, and custom React web applications.',
+      'Professional camera shoots, business & product shoots, podcast coverage, events, and portraits.',
     heroSummary:
-      'Your website is your primary digital asset. We design and engineer responsive corporate websites, campaign landing pages, online stores, and custom web applications built for speed, SEO readiness, and lead conversion.',
+      'Capture your brand, products, team, and events with professional camera production and on-location photography.',
     valueProposition:
-      'Turn website visitors into qualified enquiries with fast, mobile-first web platforms engineered around clear user journeys.',
-    image: dashboardMetricsImage,
+      'Authentic, studio-grade visuals build immediate credibility across your website, social feeds, and ad campaigns.',
+    image: '/assets/services/video-photography.png',
     problemsSolved: [
-      'Slow, outdated websites that lose mobile visitors and hurt ad conversions',
-      'Generic templates that fail to reflect your brand’s real quality',
-      'Broken mobile layouts or confusing navigation paths',
-      'Lack of proper SEO structure, analytics, and enquiry integrations',
+      'Generic stock photos that do not represent your real business',
+      'Low-light or unsteady phone footage on promotional campaigns',
+      'Lack of high-resolution product and team visuals',
     ],
     deliverables: [
-      'Custom Corporate & Business Websites',
-      'High-Converting Paid Ad Landing Pages',
-      'E-Commerce Storefronts & Product Catalogues',
-      'Custom React & TypeScript Web Applications',
-      'Technical SEO, Responsive QA & Form Integrations',
+      'Professional camera video shooting and on-location coverage',
+      'Business, brand, product and promotional shoots',
+      'Creator, influencer, interview and podcast shoots',
+      'Event, behind-the-scenes and lifestyle coverage',
+      'Product photography, business portraits and social media photos',
     ],
-    process: [
-      { step: '01', title: 'Information Architecture', description: 'Structure pages, navigation, and conversion touchpoints.' },
-      { step: '02', title: 'UI/UX Design', description: 'Design clean, responsive interfaces aligned with your brand.' },
-      { step: '03', title: 'Full-Stack Engineering', description: 'Build modular, fast-loading code with form and analytics setup.' },
-      { step: '04', title: 'Testing & Deployment', description: 'Verify mobile, tablet, and desktop rendering before launch.' },
-    ],
+    process: STANDARD_PROCESS,
     benefits: [
-      'Higher conversion rates from both organic search and paid ads',
-      'Reliable performance across mobile, tablet, and desktop viewports',
-      'Clean, maintainable codebase ready for future expansion',
+      'On-location production tailored to your business environment',
+      'Crisp product photography and business portraits',
+      'Ready-to-edit footage for ads, Reels, and brand films',
     ],
     faqs: [
       {
-        question: 'Are all websites mobile-responsive and SEO-ready?',
-        answer: 'Yes. Every site is engineered mobile-first with clean semantic HTML, fast asset loading, and proper metadata.',
+        question: 'Do you handle on-location shoots for businesses and events?',
+        answer:
+          'Yes. We cover on-location business, product, interview, podcast, event, and behind-the-scenes shoots.',
       },
       {
-        question: 'Can you integrate WhatsApp and Google Sheets lead capture?',
-        answer: 'Yes. We integrate enquiry forms with Google Sheets, email notifications, and direct WhatsApp triggers.',
+        question: 'Can video shooting be combined with video editing?',
+        answer:
+          'Yes. Many clients combine Professional Video Shooting & Photography with our Video Editing & Post-Production service.',
       },
     ],
-    relatedWorkCategories: ['Paid Ads', 'Branding'],
+    relatedSlugs: ['content-creation', 'video-editing', 'influencer-marketing'],
+    relatedWorkCategories: ['Video', 'Branding'],
   },
   {
-    slug: 'automation-business-workflow-solutions',
+    slug: 'graphic-design',
+    number: '08',
+    name: 'Graphic Design & Brand Identity',
+    categoryKey: 'creative-media-production',
+    categoryLabel: 'Creative & Media Production',
+    shortDescription:
+      'Logo design, brand identity systems, social creatives, brochures, catalogues, and campaign assets.',
+    heroSummary:
+      'Create a memorable, cohesive visual identity across logos, social media creatives, print collateral, menus, and product catalogues.',
+    valueProposition:
+      'Consistent, well-crafted design communicates professionalism at every customer touchpoint — both online and in print.',
+    image: '/assets/services/graphic-design.png',
+    problemsSolved: [
+      'Disconnected visual styles across social posts, print, and packaging',
+      'Outdated logos or flyers that fail to reflect business quality',
+      'Slow turnaround on campaign creatives, thumbnails, and catalogues',
+    ],
+    deliverables: [
+      'Logo design and brand identity systems',
+      'Social media posts, carousels, stories and ad creatives',
+      'Brochures, flyers, posters, banners and company profiles',
+      'Presentation design, menus, catalogues and promotional materials',
+      'Thumbnails, cover images and campaign design assets',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Unified visual identity across digital and print formats',
+      'Clean typography, layout hierarchy, and brand consistency',
+      'Print-ready brochures, menus, and product catalogues',
+    ],
+    faqs: [
+      {
+        question: 'Do you design both digital creatives and print materials?',
+        answer:
+          'Yes. We design social media creatives, thumbnails, and ad visuals alongside brochures, flyers, menus, and company profiles.',
+      },
+      {
+        question: 'Can you create a complete brand identity from scratch?',
+        answer:
+          'Yes. We build complete logo and brand identity systems tailored to your business.',
+      },
+    ],
+    relatedSlugs: ['website-development', 'digital-marketing', 'content-creation'],
+    relatedWorkCategories: ['Branding', 'AI Content'],
+  },
+  {
+    slug: 'talent-models',
+    number: '09',
+    name: 'Talent, Models & Influencer Acting',
+    categoryKey: 'influencer-talent-solutions',
+    categoryLabel: 'Influencer & Talent Solutions',
+    shortDescription:
+      'Models, presenters, on-camera talent, product demonstrations, and scripted promotional appearances.',
+    heroSummary:
+      'Put confident, relatable faces in front of the camera for your advertisements, product demonstrations, and brand promotions.',
+    valueProposition:
+      'Human-led storytelling and scripted product demos make advertisements feel natural, trustworthy, and engaging.',
+    image: '/assets/services/talent-models.png',
+    problemsSolved: [
+      'No in-house presenter or on-camera talent for video ads',
+      'Difficulty finding reliable models for product and brand shoots',
+      'Stiff, unengaging product explanations in promotional videos',
+    ],
+    deliverables: [
+      'Models and presenters for business promotions and advertisements',
+      'On-camera talent, product demonstrations and testimonial-style videos',
+      'Influencer-style acting and scripted promotional appearances',
+      'Brand representation, campaign faces and local promotional talent',
+      'Talent coordination based on campaign requirements and availability',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Coordinated casting matched to your brand and campaign brief',
+      'Natural on-camera delivery for ads and product demos',
+      'Seamless integration with our video production team',
+    ],
+    faqs: [
+      {
+        question: 'How is talent selected for our campaign?',
+        answer:
+          'We coordinate models, presenters, and on-camera talent based on your specific campaign requirements and availability.',
+      },
+      {
+        question: 'Can talent be booked for scripted product demonstrations?',
+        answer:
+          'Yes. We provide talent for scripted promotional appearances, product demonstrations, and brand representation.',
+      },
+    ],
+    relatedSlugs: ['influencer-marketing', 'content-creation', 'business-promotion'],
+    relatedWorkCategories: ['Video', 'Social Media'],
+  },
+  {
+    slug: 'business-promotion',
+    number: '10',
+    name: 'Business Promotion & Local Marketing',
+    categoryKey: 'marketing-business-growth',
+    categoryLabel: 'Marketing & Business Growth',
+    shortDescription:
+      'Business & product launch promotions, local brand awareness, seasonal campaigns, and reputation support.',
+    heroSummary:
+      'Drive local visibility, footfall, and customer awareness through targeted launch promotions, seasonal offers, and community campaigns.',
+    valueProposition:
+      'Strategic local promotions help nearby customers discover, trust, and choose your business over competitors.',
+    image: '/assets/services/business-promotion.png',
+    problemsSolved: [
+      'Low local awareness for new store openings or product launches',
+      'Missed seasonal and festive promotional windows',
+      'Lack of structured online reputation and review-generation planning',
+    ],
+    deliverables: [
+      'Business launch and product launch promotions',
+      'Local brand awareness and location-based campaigns',
+      'Promotional videos, offers, announcements and seasonal campaigns',
+      'Online reputation support and review-generation campaign planning',
+      'Partnership, collaboration and community promotion ideas',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Location-based targeting for regional visibility',
+      'Timely seasonal and launch campaign execution',
+      'Structured review-generation and reputation support',
+    ],
+    faqs: [
+      {
+        question: 'Do you support new business or store launches?',
+        answer:
+          'Yes. We plan and execute complete business launch and product launch promotions with local awareness campaigns.',
+      },
+      {
+        question: 'How do you help with online reputation?',
+        answer:
+          'We provide online reputation support and structured review-generation campaign planning.',
+      },
+    ],
+    relatedSlugs: ['digital-marketing', 'paid-advertising', 'influencer-marketing'],
+    relatedWorkCategories: ['Social Media', 'Branding'],
+  },
+  {
+    slug: 'sales-support',
+    number: '11',
+    name: 'Sales Support & Customer Engagement',
+    categoryKey: 'marketing-business-growth',
+    categoryLabel: 'Marketing & Business Growth',
+    shortDescription:
+      'Outbound & inbound calling support, lead follow-ups, appointment booking, and post-sale engagement.',
+    heroSummary:
+      'Turn incoming enquiries into booked appointments and loyal customers through structured follow-up calls and clear communication.',
+    valueProposition:
+      'Marketing generates attention — consistent follow-up and responsive customer engagement convert that attention into revenue.',
+    image: '/assets/services/sales-support.png',
+    problemsSolved: [
+      'Leads going cold due to delayed enquiry follow-ups',
+      'Missed callbacks and uncoordinated appointment scheduling',
+      'Lack of structured call scripts, FAQs, and lead status tracking',
+    ],
+    deliverables: [
+      'Outbound and inbound sales calling support',
+      'Lead follow-up calls and enquiry handling',
+      'Appointment booking and callback coordination',
+      'Customer feedback and post-sale follow-up',
+      'Voice-based promotions and campaign calling support',
+      'Call scripts, FAQs and basic lead status reporting',
+    ],
+    process: STANDARD_PROCESS,
+    benefits: [
+      'Faster enquiry response and consistent lead follow-ups',
+      'Clear call scripts, FAQs, and appointment coordination',
+      'Organized lead status reporting and post-sale feedback',
+    ],
+    faqs: [
+      {
+        question: 'Do you handle both inbound enquiries and outbound follow-ups?',
+        answer:
+          'Yes. We provide outbound and inbound sales calling support, lead follow-up calls, and appointment booking coordination.',
+      },
+      {
+        question: 'Do you provide lead status updates?',
+        answer:
+          'Yes. We prepare call scripts, FAQs, and provide basic lead status reporting.',
+      },
+    ],
+    relatedSlugs: ['digital-marketing', 'business-promotion', 'business-automation'],
+    relatedWorkCategories: ['Social Media'],
+  },
+  {
+    slug: 'business-automation',
     number: '12',
     name: 'Automation & Business Workflow Solutions',
     categoryKey: 'technology-automation',
-    categoryLabel: 'TECHNOLOGY & AUTOMATION',
+    categoryLabel: 'Technology & Automation',
     shortDescription:
-      'Streamline repetitive lead capture, reporting, and operational workflows with custom integrations and lightweight automation.',
+      'Lead capture workflows, WhatsApp & email automations, CRM setup, chatbots, and reporting dashboards.',
     heroSummary:
-      'Manual copy-pasting between website forms, spreadsheets, and WhatsApp slows down response times and introduces errors. We build practical workflow automations that connect your lead sources, sheets, and team notifications.',
+      'Save time and eliminate manual follow-up gaps with automated lead routing, WhatsApp notifications, CRM pipelines, and integrations.',
     valueProposition:
-      'Respond to prospects faster and eliminate repetitive manual data entry across your marketing and sales operations.',
-    image: dashboardMetricsImage,
+      'Practical workflow automation ensures every enquiry is captured, routed, and followed up on time without repetitive manual effort.',
+    image: '/assets/services/business-automation.png',
     problemsSolved: [
-      'Enquiries sitting unnoticed in email inboxes or ad forms',
-      'Manual copying of customer details into Google Sheets or trackers',
-      'Delayed team follow-ups when new leads arrive outside office hours',
-      'Disconnected marketing, enquiry, and reporting tools',
+      'Manual lead entry and forgotten follow-ups across spreadsheets',
+      'Slow response times on WhatsApp, website forms, and email enquiries',
+      'Disconnected apps without unified reporting dashboards',
     ],
     deliverables: [
-      'Website & Ad Lead Capture to Google Sheets Automation',
-      'Instant Lead Notification & Routing Workflows',
-      'WhatsApp & Enquiry Handoff Integrations',
-      'Custom Internal Tracking Dashboards & Portals',
-      'API & Webhook Workflow Connections',
+      'Lead capture and automated follow-up workflows',
+      'WhatsApp, email and form notification automations',
+      'CRM setup, pipeline organisation and lead routing',
+      'Appointment reminders and customer onboarding workflows',
+      'Chatbots, FAQ automation and repetitive task reduction',
+      'Reporting dashboards and app-to-app integrations',
     ],
-    process: [
-      { step: '01', title: 'Workflow Audit', description: 'Identify repetitive manual steps and lead-handling bottlenecks.' },
-      { step: '02', title: 'Solution Design', description: 'Map reliable triggers, data fields, and destination tools.' },
-      { step: '03', title: 'Build & Integrate', description: 'Implement scripts, webhooks, and form connections cleanly.' },
-      { step: '04', title: 'Verification & Handover', description: 'Test edge cases and document the workflow for your team.' },
-    ],
+    process: STANDARD_PROCESS,
     benefits: [
-      'Faster response times to every incoming business enquiry',
-      'Clean, structured lead data without manual spreadsheet entry',
-      'Fewer dropped leads and smoother team accountability',
+      'Instant WhatsApp, email, and form lead notifications',
+      'Organized CRM pipelines and automated appointment reminders',
+      'Reduced repetitive manual tasks with connected apps',
     ],
     faqs: [
       {
-        question: 'Do we need expensive enterprise software to automate lead workflows?',
-        answer: 'No. We build lightweight, cost-effective integrations using tools you already use, such as Google Sheets, Apps Script, and clean web APIs.',
+        question: 'Can you connect website enquiry forms directly to WhatsApp and CRM?',
+        answer:
+          'Yes. We build lead capture workflows with WhatsApp, email, and form notification automations plus CRM pipeline setup.',
       },
       {
-        question: 'Can you connect our existing website forms to an automated tracker?',
-        answer: 'Yes. We can integrate existing or newly built React forms directly into automated lead sheets and notification flows.',
+        question: 'Do you build chatbots and appointment reminder flows?',
+        answer:
+          'Yes. We implement FAQ automation, chatbots, appointment reminders, and customer onboarding workflows.',
       },
     ],
-    relatedWorkCategories: ['Paid Ads'],
+    relatedSlugs: ['sales-support', 'website-development', 'digital-marketing'],
+    relatedWorkCategories: ['Branding', 'Social Media'],
   },
 ];
 
-export const getDedicatedServiceBySlug = (slug?: string): DedicatedServiceData | undefined =>
-  DEDICATED_SERVICES.find((s) => s.slug === slug);
+// Backward-compatible slug aliases so older internal links continue to resolve cleanly
+const SERVICE_SLUG_ALIASES: Record<string, string> = {
+  'website-web-application-development': 'website-development',
+  'app-development': 'website-development',
+  'digital-marketing-social-media-management': 'digital-marketing',
+  'social-media-management': 'digital-marketing',
+  seo: 'digital-marketing',
+  'paid-advertising-campaign-management': 'paid-advertising',
+  'google-ads': 'paid-advertising',
+  'meta-ads': 'paid-advertising',
+  'influencer-creator-marketing': 'influencer-marketing',
+  'content-creation-personal-branding': 'content-creation',
+  'video-editing-post-production': 'video-editing',
+  'professional-video-shooting-photography': 'video-photography',
+  photography: 'video-photography',
+  'graphic-design-brand-identity': 'graphic-design',
+  'brand-design': 'graphic-design',
+  'talent-models-influencer-acting': 'talent-models',
+  'business-promotion-local-marketing': 'business-promotion',
+  'sales-support-customer-engagement': 'sales-support',
+  'automation-business-workflow-solutions': 'business-automation',
+  'automation-solutions': 'business-automation',
+};
+
+export const getDedicatedServiceBySlug = (slug?: string): DedicatedServiceData | undefined => {
+  if (!slug) return undefined;
+  const resolvedSlug = SERVICE_SLUG_ALIASES[slug] || slug;
+  return DEDICATED_SERVICES.find((s) => s.slug === resolvedSlug);
+};
 
 export const getServicesByCategory = (categoryKey: ServiceCategoryKey): DedicatedServiceData[] =>
   DEDICATED_SERVICES.filter((s) => s.categoryKey === categoryKey);

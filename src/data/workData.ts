@@ -1,11 +1,11 @@
 import type { WorkItem } from '../types/work';
-import balajiCateringImage from '../assets/images/works/balaji_catering.png';
-import socialMediaStackImage from '../assets/images/works/social_media_stack.png';
-import aiContentCatalogueImage from '../assets/images/works/ai_content_catalogue.png';
-import aiVideosImage from '../assets/images/works/ai_videos.png';
-import influencerMarketingImage from '../assets/images/works/influencer_marketing.png';
-import aiPostersImage from '../assets/images/works/ai_posters.png';
-import productCatalogueImage from '../assets/images/works/product_catalogue.png';
+import balajiCateringImage from '../assets/images/works/generated/luxury_catering_branding_mockup_1797567727465.jpg';
+import socialMediaStackImage from '../assets/images/works/generated/creative_agency_social_grid_workspace_1797567723814.jpg';
+import aiContentCatalogueImage from '../assets/images/works/generated/luxury_catalogue_podium_1797567731718.jpg';
+import aiVideosImage from '../assets/images/works/generated/commercial_video_studio_scene_1797567731975.jpg';
+import influencerMarketingImage from '../assets/images/works/generated/creator_influencer_studio_1797567728395.jpg';
+import aiPostersImage from '../assets/images/works/generated/creative_agency_social_grid_workspace_1797567723814.jpg';
+import productCatalogueImage from '../assets/images/works/generated/luxury_catalogue_podium_1797567731718.jpg';
 
 export const workData: WorkItem[] = [
   {

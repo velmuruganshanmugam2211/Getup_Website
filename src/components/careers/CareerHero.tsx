@@ -3,18 +3,18 @@ import { Briefcase, Sparkles, MapPin, Clock } from "lucide-react";
 
 export const CareerHero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#F8FAF8] pt-28 pb-16 sm:pt-32 sm:pb-20">
+    <section className="relative overflow-hidden bg-[#F8FAF8] pt-24 pb-12 sm:pt-28 sm:pb-16 border-b border-[#E5E7E5]">
       <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#008000]/8 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 w-72 h-72 rounded-full bg-[#008000]/5 blur-2xl" />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-2 bg-[#008000]/10 border border-[#008000]/20 text-[#008000] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center gap-2 bg-[#008000]/10 border border-[#008000]/20 text-[#008000] text-[11px] font-semibold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4">
           <Sparkles className="w-3.5 h-3.5" />
           <span>We are Hiring</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#111111] leading-tight tracking-tight mb-5">
+        <h1 className="text-hero-display text-[#111312] mb-4">
           Build Your Career at <span className="text-[#008000]">Getup Digital</span>
         </h1>
-        <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#555555] leading-relaxed mb-8">
+        <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#525A55] leading-relaxed mb-6">
           Join a passionate team of creators, strategists, and storytellers. We build digital
           experiences that make brands grow and we want you to be part of it.
         </p>

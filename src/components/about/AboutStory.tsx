@@ -1,85 +1,128 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Container } from '../common/Container';
-import { TrendingUp, Target, Shield } from 'lucide-react';
+import studioImg from '../../assets/images/about/agency_studio_desk_1797575618825.jpg';
+import brainstormImg from '../../assets/images/about/startup_brainstorm_flatlay_1797575628365.jpg';
 
 export const AboutStory: React.FC = () => {
   return (
-    <section className="py-20 bg-white">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="text-xs font-mono font-bold text-[#008000] uppercase tracking-widest">
-              WHO WE ARE
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight leading-snug">
-              We Don't Just Execute Campaigns — We Build Brand Equity.
-            </h2>
-            <p className="text-base text-[#6B7280] leading-relaxed">
-              Founded on the principle that digital marketing should be both highly creative and strictly accountable for performance, Getup Digital Solution provides a comprehensive growth platform for modern businesses.
-            </p>
-            <p className="text-base text-[#6B7280] leading-relaxed">
-              Based in Erode, Tamil Nadu, we partner with local, regional, and national brands across food & beverage, retail, services, apparel, and corporate sectors to turn digital channels into dependable growth engines.
-            </p>
+    <>
+      {/* SECTION 02 — WHO WE ARE (DARK — Alternating Rhythm) */}
+      <section id="who-we-are" className="py-14 sm:py-16 lg:py-20 bg-[#0B0D0C] text-white border-b border-white/10">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45 }}
+              className="lg:col-span-6 space-y-4"
+            >
+              <h2 className="text-section-heading text-white">
+                WE ARE MORE THAN JUST A{' '}
+                <span className="text-[#00C853]">DIGITAL AGENCY.</span>
+              </h2>
 
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="p-4 rounded-xl bg-[#F6F7F5] border border-[#E5E7E5]">
-                <div className="text-2xl font-bold text-[#008000]">7 Clients</div>
-                <div className="text-xs text-[#6B7280] font-medium">Scalable Partner Brands</div>
+              <div className="space-y-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
+                <p>
+                  Getup Digital Solutions is a 360° digital growth, creative media and business solutions partner helping businesses, creators and brands build a stronger presence in the digital world.
+                </p>
+                <p>
+                  We bring creativity, strategy, marketing, technology and production together to help businesses stand out, connect with the right audience and turn attention into meaningful opportunities.
+                </p>
+                <p>
+                  From the first idea to the final execution, we believe in growing together.
+                </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F6F7F5] border border-[#E5E7E5]">
-                <div className="text-2xl font-bold text-[#111111]">48 Hours</div>
-                <div className="text-xs text-[#6B7280] font-medium">Rapid Campaign Onboarding</div>
+
+              <div className="pt-2">
+                <div className="inline-block rounded-xl bg-[#141715] border border-[#008000]/40 px-4 py-3 text-xs sm:text-sm font-bold tracking-wide text-[#4ADE80]">
+                  YOU DREAM IT. WE BUILD IT. WE GROW IT.
+                </div>
               </div>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="lg:col-span-6"
+            >
+              <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#141715] shadow-xl aspect-[16/10] group">
+                <img
+                  src={studioImg}
+                  alt="Getup Digital Solutions creative production workspace"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                />
+              </div>
+            </motion.div>
           </div>
+        </Container>
+      </section>
 
-          <div className="lg:col-span-6">
-            <div className="bg-[#111111] text-white p-8 rounded-3xl border border-neutral-800 shadow-2xl relative overflow-hidden">
-              <div className="absolute -top-10 -right-10 w-48 h-48 bg-[#008000]/20 rounded-full blur-3xl" />
-              <h3 className="text-2xl font-bold text-white mb-6">
-                What We Believe
-              </h3>
-              <div className="space-y-6 text-sm text-neutral-300">
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 rounded-lg bg-[#008000]/20 text-[#008000] flex items-center justify-center shrink-0 mt-0.5">
-                    <Target className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Clarity over Complexity</h4>
-                    <p className="text-xs text-neutral-400 leading-relaxed">
-                      Marketing strategies should be clear, transparent, and aligned directly with measurable business metrics.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 rounded-lg bg-[#008000]/20 text-[#008000] flex items-center justify-center shrink-0 mt-0.5">
-                    <TrendingUp className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Creative Rigor</h4>
-                    <p className="text-xs text-neutral-400 leading-relaxed">
-                      High-converting visual content requires both artistic quality and psychological consumer resonance.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 rounded-lg bg-[#008000]/20 text-[#008000] flex items-center justify-center shrink-0 mt-0.5">
-                    <Shield className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Long-Term Accountability</h4>
-                    <p className="text-xs text-neutral-400 leading-relaxed">
-                      We treat every client budget as an investment, optimizing continuously for sustainable returns.
-                    </p>
-                  </div>
-                </div>
+      {/* SECTION 03 — HOW IT ALL STARTED (WHITE — Alternating Rhythm) */}
+      <section className="py-14 sm:py-16 lg:py-20 bg-white text-[#111312] border-b border-[#E2E6E2]">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-6 order-2 lg:order-1"
+            >
+              <div className="rounded-2xl overflow-hidden border border-[#E2E6E2] bg-[#F7F8F7] shadow-sm aspect-[16/10] group">
+                <img
+                  src={brainstormImg}
+                  alt="Three college friends brainstorming startup sketches over tea"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                />
               </div>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="lg:col-span-6 order-1 lg:order-2 space-y-4"
+            >
+              
+
+              <h2 className="text-section-heading text-[#111312]">
+                EVERY BIG JOURNEY STARTS WITH A SMALL IDEA.
+              </h2>
+
+              <p className="text-sm sm:text-base font-semibold text-[#008000]">
+                Three college friends. Different interests. Endless conversations. One shared dream.
+              </p>
+
+              <div className="space-y-3 text-sm text-[#525A55] leading-relaxed">
+                <p>
+                  Before Getup became a business, it was simply an idea between three friends. We were college students with different personalities, different interests and different ways of thinking — our days filled with assignments, exams, last-minute submissions, laughter and countless ideas.
+                </p>
+                <p>
+                  One loved creativity and design. Another enjoyed marketing, communication and connecting with people. The third was interested in technology and building digital solutions.
+                </p>
+                <p>
+                  At first, it was just a fun conversation. Then one question changed everything:
+                </p>
+              </div>
+
+              <blockquote className="border-l-2 border-[#008000] pl-4 py-1 text-base sm:text-lg font-bold text-[#111312] tracking-tight">
+                &ldquo;WHY DON&apos;T WE BUILD SOMETHING OF OUR OWN?&rdquo;
+              </blockquote>
+
+              <p className="text-xs sm:text-sm text-[#525A55]">
+                That simple thought became the beginning of Getup.
+              </p>
+            </motion.div>
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 };

@@ -47,7 +47,7 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member, index })
       
         <div className="mb-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-black text-[#111111] tracking-tight group-hover:text-[#008000] transition-colors">
+            <h3 className="text-lg sm:text-xl font-bold text-[#111111] tracking-tight group-hover:text-[#008000] transition-colors">
               {member.name}
             </h3>
             <div className="w-8 h-8 rounded-full bg-[#F6F7F5] border border-[#E5E7E5] flex items-center justify-center text-[#111111] group-hover:bg-[#008000] group-hover:text-white group-hover:border-[#008000] transition-all duration-300">

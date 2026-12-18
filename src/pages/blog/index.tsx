@@ -21,18 +21,18 @@ export const BlogPage: React.FC = () => {
   return (
     <PageTransition>
       <main>
-        <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-[#F7F8F7] border-b border-[#E2E6E2]">
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-[#F7F8F7] border-b border-[#E2E6E2]">
           <Container>
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#008000] mb-4">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#008000] mb-3.5">
                 <span className="w-4 h-[1.5px] bg-[#008000]" />
                 <span>Insights & Articles</span>
               </div>
-              <h1 className="text-hero-display text-[#111312] mb-5">
+              <h1 className="text-hero-display text-[#111312] mb-4">
                 Practical Strategy for{' '}
                 <span className="text-[#008000]">Modern Businesses.</span>
               </h1>
-              <p className="text-base sm:text-lg text-[#525A55] leading-relaxed max-w-3xl">
+              <p className="text-sm sm:text-base text-[#525A55] leading-relaxed max-w-2xl">
                 Actionable guides on performance advertising, brand identity, commercial video production, and conversion-focused web engineering.
               </p>
             </div>
@@ -40,7 +40,7 @@ export const BlogPage: React.FC = () => {
         </section>
 
         {selectedCategory === 'All' && featuredArticle && (
-          <section className="py-16 bg-white border-b border-[#E2E6E2]">
+          <section className="py-12 sm:py-14 bg-white border-b border-[#E2E6E2]">
             <Container>
               <Link
                 to={`/blog/${featuredArticle.slug}`}

@@ -20,7 +20,7 @@ export const BlogArticlePage: React.FC = () => {
   return (
     <PageTransition>
       <main>
-        <article className="pt-32 pb-20 bg-white border-b border-[#E2E6E2]">
+        <article className="pt-24 pb-16 bg-white border-b border-[#E2E6E2]">
           <Container>
             <div className="max-w-3xl mx-auto">
               <Link
@@ -41,7 +41,7 @@ export const BlogArticlePage: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#111312] tracking-tight leading-[1.15] mb-6">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111312] tracking-tight leading-[1.18] mb-5">
                 {article.title}
               </h1>
 

@@ -4,16 +4,16 @@ import { CheckCircle2 } from 'lucide-react';
 
 export const PhilosophySection: React.FC = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-14 sm:py-16 bg-white">
       <Container>
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#008000]">
+        <div className="max-w-3xl mx-auto text-center space-y-4">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#008000]">
             OUR GROWTH PHILOSOPHY
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
+          <h2 className="text-section-heading text-[#111312]">
             "Your Growing Partner" Is More Than A Tagline — It's Our Operational Promise.
           </h2>
-          <p className="text-base sm:text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#525A55] leading-relaxed">
             We don't view digital marketing as one-off transactions. We measure our agency's success by the tangible, compounding commercial success of our clients.
           </p>
 
