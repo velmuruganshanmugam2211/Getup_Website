@@ -6,6 +6,7 @@ import video1 from '../../assets/videos/1.mp4';
 import video2 from '../../assets/videos/2.mp4';
 import video3 from '../../assets/videos/3.mp4';
 import video4 from '../../assets/videos/4.mp4';
+import video5 from '../../assets/videos/5.mp4';
 
 interface ReelVideoItem {
   id: string;
@@ -43,6 +44,13 @@ const LOCAL_REELS: ReelVideoItem[] = [
     title: 'Sales-Focused Ad Reel',
     subtitle: 'Content Creation & Editing',
     src: video4,
+  },
+  {
+    id: 'video-05',
+    number: '05',
+    title: 'Personal Branding Reel',
+    subtitle: 'Personal Presence & Editing',
+    src: video5,
   },
 ];
 
