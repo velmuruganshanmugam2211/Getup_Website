@@ -33,7 +33,7 @@ export const ErodePrideSection: React.FC = () => {
               key={item.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
               className="group rounded-2xl overflow-hidden bg-[#F7F9F6] border border-[#E2E6E2] hover:border-[#008000] hover:bg-white hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(0,128,0,0.14)] transition-all duration-200 flex flex-col"
             >

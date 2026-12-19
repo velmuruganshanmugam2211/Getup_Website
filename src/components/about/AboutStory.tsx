@@ -14,7 +14,7 @@ export const AboutStory: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45 }}
               className="lg:col-span-6 space-y-4"
             >
@@ -45,7 +45,7 @@ export const AboutStory: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5, delay: 0.08 }}
               className="lg:col-span-6"
             >
@@ -69,7 +69,7 @@ export const AboutStory: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5 }}
               className="lg:col-span-6 order-2 lg:order-1"
             >
@@ -86,7 +86,7 @@ export const AboutStory: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45, delay: 0.08 }}
               className="lg:col-span-6 order-1 lg:order-2 space-y-4"
             >

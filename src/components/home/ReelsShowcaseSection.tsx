@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '../common/Container';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import video1 from '../../assets/videos/1.mp4';
 import video2 from '../../assets/videos/2.mp4';
 import video3 from '../../assets/videos/3.mp4';
@@ -56,8 +57,10 @@ const LOCAL_REELS: ReelVideoItem[] = [
 
 export const ReelsShowcaseSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const prevIndex = (activeIndex - 1 + LOCAL_REELS.length) % LOCAL_REELS.length;
   const nextIndex = (activeIndex + 1) % LOCAL_REELS.length;
@@ -65,17 +68,18 @@ export const ReelsShowcaseSection: React.FC = () => {
   const activeReel = LOCAL_REELS[activeIndex];
   const nextReel = LOCAL_REELS[nextIndex];
 
-  const selectIndex = (idx: number) => {
+  const selectIndex = (idx: number, dir = 1) => {
+    setDirection(dir);
     setIsPlaying(false);
     setActiveIndex(idx);
   };
 
   const handlePrev = () => {
-    selectIndex(prevIndex);
+    selectIndex(prevIndex, -1);
   };
 
   const handleNext = () => {
-    selectIndex(nextIndex);
+    selectIndex(nextIndex, 1);
   };
 
   const togglePlay = () => {
@@ -108,15 +112,15 @@ export const ReelsShowcaseSection: React.FC = () => {
         </div>
 
         {/* Centered 3-Video Carousel with Left & Right Arrow Buttons */}
-        <div className="relative flex items-center justify-center gap-3 sm:gap-5 lg:gap-7">
+        <div className="relative flex items-center justify-center gap-2 min-[375px]:gap-3 sm:gap-5 lg:gap-7">
           {/* Left Arrow Button */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous Video"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/15 bg-white/[0.05] hover:bg-[#008000] hover:border-[#008000] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer shrink-0 z-20"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-white/15 bg-white/[0.05] hover:bg-[#008000] hover:border-[#008000] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer shrink-0 z-20"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           {/* Left Side Preview Video */}
@@ -151,14 +155,33 @@ export const ReelsShowcaseSection: React.FC = () => {
           </button>
 
           {/* Center Active 9:16 Video Player */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={activeReel.id}
-              initial={{ opacity: 0, scale: 0.97, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="group relative w-[235px] sm:w-[265px] lg:w-[285px] aspect-[9/16] rounded-3xl overflow-hidden border border-[#00C853]/60 bg-black shadow-[0_24px_60px_-15px_rgba(0,200,83,0.25)] shrink-0"
+              custom={direction}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, x: direction > 0 ? 22 : -22 }
+              }
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, x: direction > 0 ? -22 : 22 }
+              }
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              drag={!isPlaying && !shouldReduceMotion ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -45 || info.velocity.x < -300) {
+                  handleNext();
+                } else if (info.offset.x > 45 || info.velocity.x > 300) {
+                  handlePrev();
+                }
+              }}
+              className="group relative w-[196px] min-[375px]:w-[235px] sm:w-[265px] lg:w-[285px] aspect-[9/16] rounded-3xl overflow-hidden border border-[#00C853]/60 bg-black shadow-[0_24px_60px_-15px_rgba(0,200,83,0.25)] shrink-0 touch-pan-y"
             >
               <video
                 ref={videoRef}
@@ -199,7 +222,7 @@ export const ReelsShowcaseSection: React.FC = () => {
                   type="button"
                   onClick={togglePlay}
                   aria-label="Pause video"
-                  className="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-[#008000] text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-[#008000] text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   <Pause className="w-4 h-4" />
                 </button>
@@ -243,9 +266,9 @@ export const ReelsShowcaseSection: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next Video"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/15 bg-white/[0.05] hover:bg-[#008000] hover:border-[#008000] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer shrink-0 z-20"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-white/15 bg-white/[0.05] hover:bg-[#008000] hover:border-[#008000] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer shrink-0 z-20"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
@@ -258,7 +281,7 @@ export const ReelsShowcaseSection: React.FC = () => {
                 <button
                   key={reel.id}
                   type="button"
-                  onClick={() => selectIndex(idx)}
+                  onClick={() => selectIndex(idx, idx > activeIndex ? 1 : -1)}
                   aria-label={`Show ${reel.title}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     isActive

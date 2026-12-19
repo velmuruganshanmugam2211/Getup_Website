@@ -303,7 +303,8 @@ export const DEDICATED_SERVICES: DedicatedServiceData[] = [
       'Turn ideas into consistent, engaging short-form videos, UGC stories, and founder-led personal branding content across social platforms.',
     valueProposition:
       'Structured monthly content plans, sharp hooks, and authentic storytelling keep your brand visible and relatable.',
-    image: '/assets/services/content-creation.png',
+       image: '/assets/services/video-editing.png',
+    // image: '/assets/services/content-creation.png',
     problemsSolved: [
       'Running out of fresh, relevant content ideas and scripts',
       'Weak opening hooks that lose viewer attention in the first seconds',
@@ -350,7 +351,8 @@ export const DEDICATED_SERVICES: DedicatedServiceData[] = [
       'Transform raw footage into polished, high-retention videos with clean pacing, motion graphics, colour grading, and crisp audio.',
     valueProposition:
       'Professional post-production elevates viewer retention and makes every promotional or long-form video look cohesive.',
-    image: '/assets/services/video-editing.png',
+    // image: '/assets/services/video-editing.png',
+     image: '/assets/services/content-creation.png',
     problemsSolved: [
       'Raw footage sitting unused without time or tools to edit',
       'Inconsistent colour, muffled audio, and missing subtitles',
@@ -396,7 +398,8 @@ export const DEDICATED_SERVICES: DedicatedServiceData[] = [
       'Capture your brand, products, team, and events with professional camera production and on-location photography.',
     valueProposition:
       'Authentic, studio-grade visuals build immediate credibility across your website, social feeds, and ad campaigns.',
-    image: '/assets/services/video-photography.png',
+    // image: '/assets/services/video-photography.png',
+  image: '/assets/services/talent-models.png',
     problemsSolved: [
       'Generic stock photos that do not represent your real business',
       'Low-light or unsteady phone footage on promotional campaigns',
@@ -442,7 +445,8 @@ export const DEDICATED_SERVICES: DedicatedServiceData[] = [
       'Create a memorable, cohesive visual identity across logos, social media creatives, print collateral, menus, and product catalogues.',
     valueProposition:
       'Consistent, well-crafted design communicates professionalism at every customer touchpoint — both online and in print.',
-    image: '/assets/services/graphic-design.png',
+    // image: '/assets/services/graphic-design.png',
+     image: '/assets/services/video-photography.png',
     problemsSolved: [
       'Disconnected visual styles across social posts, print, and packaging',
       'Outdated logos or flyers that fail to reflect business quality',
@@ -488,7 +492,8 @@ export const DEDICATED_SERVICES: DedicatedServiceData[] = [
       'Put confident, relatable faces in front of the camera for your advertisements, product demonstrations, and brand promotions.',
     valueProposition:
       'Human-led storytelling and scripted product demos make advertisements feel natural, trustworthy, and engaging.',
-    image: '/assets/services/talent-models.png',
+    // image: '/assets/services/talent-models.png',
+     image: '/assets/services/graphic-design.png',
     problemsSolved: [
       'No in-house presenter or on-camera talent for video ads',
       'Difficulty finding reliable models for product and brand shoots',

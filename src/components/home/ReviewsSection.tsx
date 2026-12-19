@@ -48,7 +48,7 @@ export const ReviewsSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
           className="max-w-2xl mx-auto text-center mb-10 sm:mb-12"
         >
@@ -67,7 +67,7 @@ export const ReviewsSection: React.FC = () => {
               key={item.name}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: idx * 0.08, ease: 'easeOut' }}
               className="bg-[#141715] border border-white/10 hover:border-[#00C853]/45 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors duration-150"
             >

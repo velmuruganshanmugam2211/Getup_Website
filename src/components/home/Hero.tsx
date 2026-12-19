@@ -85,6 +85,8 @@ const HERO_STATS = [
 ];
 
 export const Hero: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative min-h-[82svh] lg:min-h-[86svh] flex items-center pt-24 pb-14 md:pt-28 md:pb-16 bg-[#040705] text-white overflow-hidden">
       {/* MNC-Level Full-Canvas Kinetic Background */}
@@ -175,9 +177,9 @@ export const Hero: React.FC = () => {
             }}
           >
             <motion.div
-              animate={{ x: ['-50%', '0'] }}
+              animate={shouldReduceMotion ? undefined : { x: ['-50%', '0%'] }}
               transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-              className="flex w-max items-center gap-6 py-2 text-[11px] uppercase tracking-[0.16em] text-neutral-400 font-semibold"
+              className="flex w-max items-center gap-6 py-2 text-[11px] uppercase tracking-[0.16em] text-neutral-400 font-semibold will-change-transform"
             >
               {[...HERO_CAPABILITIES, ...HERO_CAPABILITIES].map((item, idx) => (
                 <span key={`${item}-${idx}`} className="inline-flex items-center gap-6 shrink-0">

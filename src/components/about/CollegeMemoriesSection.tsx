@@ -33,7 +33,7 @@ export const CollegeMemoriesSection: React.FC = () => {
               key={card.number}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: (idx % 3) * 0.06 }}
               className="group bg-[#141715] hover:bg-[#008000] rounded-2xl p-6 border border-white/10 hover:border-[#008000] transition-all duration-150"
             >

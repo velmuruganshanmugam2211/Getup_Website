@@ -14,7 +14,7 @@ export const PortfolioHero: React.FC = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white pt-28 sm:pt-32  lg:pt-20 ">
+    <section className="relative overflow-hidden bg-white pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-14">
       {/* Subtle editorial grid accent */}
       <div
         aria-hidden="true"

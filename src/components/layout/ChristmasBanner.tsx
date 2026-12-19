@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const CHRISTMAS_MESSAGES = [
   'Happy Christmas from Getup Digital Solution!',
@@ -9,12 +10,14 @@ const CHRISTMAS_MESSAGES = [
 ];
 
 export const ChristmasBanner: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="relative z-50 h-8 bg-gradient-to-r from-[#005A00] via-[#008000] to-[#005A00] text-white border-b border-white/15 overflow-hidden flex items-center">
       <motion.div
-        animate={{ x: ['0%', '-20%'] }}
+        animate={shouldReduceMotion ? undefined : { x: ['0%', '-25%'] }}
         transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-        className="flex w-max items-center whitespace-nowrap text-[12px] sm:text-xs font-semibold tracking-wide"
+        className="flex w-max items-center whitespace-nowrap text-[12px] sm:text-xs font-semibold tracking-wide will-change-transform"
       >
         {[...CHRISTMAS_MESSAGES, ...CHRISTMAS_MESSAGES, ...CHRISTMAS_MESSAGES, ...CHRISTMAS_MESSAGES].map(
           (msg, idx) => (

@@ -43,13 +43,18 @@ export const Reveal: React.FC<RevealProps> = ({
     };
   };
 
+  const isHorizontal = direction === 'left' || direction === 'right';
+
   return (
-    <div style={{ width }} className={className}>
+    <div
+      style={{ width }}
+      className={[isHorizontal ? 'overflow-x-clip' : '', className].filter(Boolean).join(' ')}
+    >
       <motion.div
         variants={getVariants()}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration, delay, ease: [0.215, 0.61, 0.355, 1] }}
       >
         {children}

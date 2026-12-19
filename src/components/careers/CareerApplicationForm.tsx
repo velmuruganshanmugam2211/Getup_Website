@@ -117,7 +117,7 @@ export const CareerApplicationForm: React.FC = () => {
           <p className="text-[#555555] text-sm">Fill in your details below. Fields marked <span className="text-red-500 font-bold">*</span> are required.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white border border-[#E5E7E5] rounded-3xl shadow-sm p-8 sm:p-10 space-y-7">
+        <form onSubmit={handleSubmit} className="bg-white border border-[#E5E7E5] rounded-3xl shadow-sm p-5 sm:p-10 space-y-6 sm:space-y-7">
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />{error}

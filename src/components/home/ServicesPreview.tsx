@@ -38,18 +38,18 @@ const BentoServiceCard: React.FC<BentoServiceCardProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.4, delay }}
       className={className}
     >
       <Link
         to={`/services/${service.slug}`}
-        className="group h-full flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-[#141715] border border-white/10 hover:bg-[#008000] hover:border-[#008000] hover:shadow-xl transition-all duration-100 ease-out"
+        className="group h-full flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-[#141715] border border-white/10 hover:bg-[#008000] hover:border-[#008000] active:bg-[#008000] active:border-[#008000] hover:shadow-xl transition-all duration-100 ease-out"
       >
         <div>
           <div className="flex items-center justify-between mb-4">
             <Icon className="w-6 h-6 text-[#4ADE80] group-hover:text-white transition-colors duration-100" />
-            <ArrowUpRight className="w-4 h-4 text-white/70 opacity-0 group-hover:opacity-100 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-100" />
+            <ArrowUpRight className="w-4 h-4 text-white/70 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-100" />
           </div>
 
           <h3 className="text-base sm:text-[17px] font-semibold text-white transition-colors duration-100 mb-2">

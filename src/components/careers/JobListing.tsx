@@ -37,7 +37,7 @@ export const JobListing: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-widest text-[#008000] mb-3">Open Position</p>
         <div className="border border-[#E5E7E5] rounded-3xl overflow-hidden shadow-sm">
-          <div className="bg-[#111111] px-8 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div className="bg-[#111111] px-5 sm:px-8 py-7 sm:py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 bg-[#008000] rounded-2xl flex items-center justify-center shrink-0">
                 <Video className="w-7 h-7 text-white" />
@@ -55,12 +55,12 @@ export const JobListing: React.FC = () => {
               Apply Now <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="bg-[#F8FAF8] border-b border-[#E5E7E5] px-8 py-4 flex flex-wrap gap-6 text-sm text-[#444444]">
+          <div className="bg-[#F8FAF8] border-b border-[#E5E7E5] px-5 sm:px-8 py-4 flex flex-wrap gap-4 sm:gap-6 text-sm text-[#444444]">
             <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#008000]" />Erode, Tamil Nadu (On-site)</span>
             <span className="flex items-center gap-2"><Briefcase className="w-4 h-4 text-[#008000]" />Full-time / Internship-to-Hire</span>
             <span className="flex items-center gap-2"><Clock className="w-4 h-4 text-[#008000]" />Immediate Joining</span>
           </div>
-          <div className="px-8 py-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="px-5 sm:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
             <div>
               <h3 className="text-base font-black uppercase tracking-wide text-[#111111] mb-5 flex items-center gap-2">
                 <Star className="w-4 h-4 text-[#008000]" />What You Will Do

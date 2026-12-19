@@ -23,7 +23,7 @@ export const ErodeDestinationsSection: React.FC = () => {
               key={place.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: (idx % 4) * 0.06 }}
               className="group rounded-2xl overflow-hidden bg-[#131914] border border-white/10 hover:border-[#00C853]/60 transition-all duration-200 flex flex-col"
             >

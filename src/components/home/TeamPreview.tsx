@@ -17,27 +17,27 @@ const AVATARS_BY_ID: Record<string, string> = {
 };
 
 const WhatsAppIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
     <path d={siWhatsapp.path} />
   </svg>
 );
 
 const InstagramIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
     <path d={siInstagram.path} />
   </svg>
 );
 
 const LinkedInIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-10 h-10 fill-current" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
   </svg>
 );
 
 const CARD_TILTS = [
-  'lg:-rotate-3 lg:translate-y-2',
-  'lg:rotate-2 lg:-translate-y-1',
-  'lg:-rotate-2 lg:translate-y-1',
+  '-rotate-1 lg:-rotate-3 lg:translate-y-2',
+  'rotate-1 lg:rotate-2 lg:-translate-y-1',
+  '-rotate-1 lg:-rotate-2 lg:translate-y-1',
 ];
 
 const MONOGRAM_TINTS = [
@@ -54,7 +54,7 @@ export const TeamPreview: React.FC = () => {
         viewBox="0 0 1440 220"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute left-0 right-0 top-[54%] -translate-y-1/2 w-full h-36 opacity-50"
+        className="pointer-events-none block absolute left-0 right-0 top-[54%] -translate-y-1/2 w-full h-24 md:h-36 opacity-35 md:opacity-50"
       >
         <path
           d="M0,120 C220,25 420,185 720,105 C1020,25 1220,180 1440,80"
@@ -100,9 +100,10 @@ export const TeamPreview: React.FC = () => {
               key={member.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              whileTap={{ scale: 0.99 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: index * 0.07 }}
-              className={`group  w-full max-w-[290px] bg-white rounded-2xl p-6 border border-[#E2E6E2] transition-all duration-200 hover:rotate-0 hover:-translate-y-1.5 flex flex-col items-center text-center ${
+              className={`group w-full max-w-[290px] bg-white rounded-2xl p-6 border border-[#E2E6E2] transition-all duration-200 hover:rotate-0 active:rotate-0 hover:-translate-y-1.5 flex flex-col items-center text-center ${
                 CARD_TILTS[index % CARD_TILTS.length]
               }`}
             >
@@ -146,7 +147,7 @@ export const TeamPreview: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label={`Chat with ${member.name} on WhatsApp`}
                   title="WhatsApp"
-                  className="w-7 h-7 rounded-full  text-[#25D366]  flex items-center justify-center transition-colors duration-150"
+                  className="w-8 h-8 rounded-full bg-[#F7F8F7] text-[#25D366] flex items-center justify-center transition-colors duration-150"
                 >
                   <WhatsAppIcon />
                 </a>
@@ -156,7 +157,7 @@ export const TeamPreview: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label={`${member.name} on LinkedIn`}
                   title="LinkedIn"
-                  className="w-7 h-7 rounded-full bg-[#F7F8F7] text-[#0A66C2]  flex items-center justify-center transition-colors duration-150"
+                  className="w-8 h-8 rounded-full bg-[#F7F8F7] text-[#0A66C2] flex items-center justify-center transition-colors duration-150"
                 >
                   <LinkedInIcon />
                 </a>
@@ -166,7 +167,7 @@ export const TeamPreview: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label={`${member.name} on Instagram`}
                   title="Instagram"
-                  className="w-7 h-7 rounded-full bg-[#F7F8F7] text-[#E4405F]  flex items-center justify-center transition-colors duration-150"
+                  className="w-8 h-8 rounded-full bg-[#F7F8F7] text-[#E4405F] flex items-center justify-center transition-colors duration-150"
                 >
                   <InstagramIcon />
                 </a>

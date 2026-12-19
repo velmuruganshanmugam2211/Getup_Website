@@ -49,7 +49,7 @@ export const Services: React.FC = () => {
                   key={service.slug}
                   initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
                   className="group bg-[#F9FAF9] hover:bg-white  hover:border-[#008000]/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-150 hover:shadow-md"
                 >

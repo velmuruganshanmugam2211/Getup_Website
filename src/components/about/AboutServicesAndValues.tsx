@@ -30,7 +30,7 @@ export const AboutServicesAndValues: React.FC = () => {
                 key={service.slug}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.3, delay: (idx % 3) * 0.04 }}
               >
                 <Link
@@ -64,7 +64,7 @@ export const AboutServicesAndValues: React.FC = () => {
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45 }}
             className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-2.5"
           >
@@ -87,7 +87,7 @@ export const AboutServicesAndValues: React.FC = () => {
                   key={pt.number}
                   initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   whileHover={shouldReduceMotion ? undefined : { y: -3 }}
                   className="group relative bg-white rounded-2xl p-6 sm:p-7 border border-[#E2E6E2] hover:border-[#008000]/50 shadow-[0_8px_24px_-12px_rgba(17,19,18,0.08)] hover:shadow-[0_16px_32px_-12px_rgba(0,128,0,0.14)] transition-all duration-200 overflow-hidden"
@@ -120,7 +120,7 @@ export const AboutServicesAndValues: React.FC = () => {
                     key={pt.number}
                     initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
                     whileHover={shouldReduceMotion ? undefined : { y: -3 }}
                     className="group relative bg-white rounded-2xl p-6 border border-[#E2E6E2] hover:border-[#008000]/50 shadow-[0_8px_24px_-12px_rgba(17,19,18,0.08)] hover:shadow-[0_16px_32px_-12px_rgba(0,128,0,0.14)] transition-all duration-200 overflow-hidden"
@@ -155,7 +155,7 @@ export const AboutServicesAndValues: React.FC = () => {
             <motion.div
               initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45 }}
               className="bg-white rounded-2xl p-7 sm:p-9 border border-[#E2E6E2]"
             >
@@ -170,7 +170,7 @@ export const AboutServicesAndValues: React.FC = () => {
             <motion.div
               initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45, delay: 0.1 }}
               className="bg-[#0B0F0B] text-white rounded-2xl p-7 sm:p-9 border border-white/10"
             >

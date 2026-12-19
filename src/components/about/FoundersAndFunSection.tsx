@@ -35,7 +35,7 @@ export const FoundersAndFunSection: React.FC = () => {
                 key={founder.number}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.35, delay: idx * 0.08 }}
                 className="group bg-[#121712] border border-white/10 hover:border-[#00C853]/60 rounded-2xl p-6 flex flex-col justify-between transition-all duration-150"
               >
@@ -97,7 +97,7 @@ export const FoundersAndFunSection: React.FC = () => {
                 onClick={() => setSelectedMoment(moment)}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.35, delay: (idx % 3) * 0.06 }}
                 className="group text-left bg-[#F7F9F6] hover:bg-white rounded-2xl p-6 border border-[#E2E6E2] hover:border-[#008000]/50 hover:shadow-md transition-all duration-150 cursor-pointer flex flex-col justify-between"
               >

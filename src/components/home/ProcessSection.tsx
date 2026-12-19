@@ -94,7 +94,7 @@ export const ProcessSection: React.FC = () => {
                   key={step.number}
                   initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
                   className="relative"
                 >

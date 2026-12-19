@@ -47,7 +47,7 @@ export const ErodeCinematicGallery: React.FC = () => {
               onClick={() => setSelected(item)}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: (idx % 4) * 0.05 }}
               aria-label={`View ${item.title}`}
               className={cn(
@@ -64,7 +64,7 @@ export const ErodeCinematicGallery: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
 
-              <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#111312] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#111312] flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-sm">
                 <Expand className="w-3.5 h-3.5" />
               </span>
 

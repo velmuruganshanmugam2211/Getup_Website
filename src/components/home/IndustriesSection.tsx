@@ -78,7 +78,7 @@ export const IndustriesSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
           className="max-w-5xl mx-auto text-center mb-10"
         >
@@ -98,7 +98,7 @@ export const IndustriesSection: React.FC = () => {
               key={industry.title}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.3, delay: (idx % 4) * 0.05, ease: 'easeOut' }}
               className="group bg-white hover:bg-[#F7FBF7] rounded-2xl border border-[#E5E8E5] hover:border-[#008000] p-5 sm:p-6 text-center shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(0,128,0,0.16)] transition-all duration-200"
             >

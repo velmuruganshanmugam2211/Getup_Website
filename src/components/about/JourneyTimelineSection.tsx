@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Users,
   Lightbulb,
@@ -40,7 +40,14 @@ const ROW_2_NODES = [
 
 export const JourneyTimelineSection: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const mobileTimelineRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: mobileTimelineRef,
+    offset: ['start 80%', 'end 65%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const firstRow = JOURNEY_CHAPTERS.slice(0, 4);
   const secondRow = JOURNEY_CHAPTERS.slice(4, 7);
@@ -81,7 +88,7 @@ export const JourneyTimelineSection: React.FC = () => {
                 strokeLinecap="round"
                 initial={shouldReduceMotion ? undefined : { pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 1.1, ease: 'easeOut' }}
               />
             </svg>
@@ -173,7 +180,7 @@ export const JourneyTimelineSection: React.FC = () => {
                 strokeLinecap="round"
                 initial={shouldReduceMotion ? undefined : { pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 1.0, ease: 'easeOut' }}
               />
             </svg>
@@ -249,22 +256,56 @@ export const JourneyTimelineSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile & Tablet Clean Vertical Hexagonal Timeline */}
-        <div className="lg:hidden relative pl-14 space-y-5 before:content-[''] before:absolute before:left-[24px] before:top-4 before:bottom-4 before:w-[2px] before:bg-[#008000]/30">
+        {/* Mobile & Tablet Animated Vertical Hexagonal Timeline */}
+        <div
+          ref={mobileTimelineRef}
+          className="lg:hidden relative pl-14 space-y-5"
+        >
+          {/* Faint Track Line centered at 24px (center of w-12 hexagon at left-0) */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[23px] top-4 bottom-4 w-[2px] bg-[#008000]/18 rounded-full"
+          />
+          {/* Scroll-Linked Active Progress Line */}
+          <motion.div
+            aria-hidden="true"
+            style={shouldReduceMotion ? undefined : { scaleY: lineScaleY }}
+            className="absolute left-[23px] top-4 bottom-4 w-[2px] bg-[#008000] origin-top rounded-full"
+          />
+
           {JOURNEY_CHAPTERS.map((ch, idx) => {
             const Icon = CHAPTER_ICONS[idx];
+            const isActive = activeIdx === idx;
             return (
-              <div
+              <motion.button
                 key={ch.title}
-                className="group relative bg-white rounded-2xl p-5 border border-[#E2E6E2] hover:border-[#008000]/50 transition-colors"
+                type="button"
+                onClick={() => setActiveIdx((prev) => (prev === idx ? null : idx))}
+                initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
+                className={`group relative w-full text-left bg-white rounded-2xl p-5 border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'border-[#008000] shadow-[0_12px_28px_-12px_rgba(0,128,0,0.22)]'
+                    : 'border-[#E2E6E2] hover:border-[#008000]/50'
+                }`}
               >
                 <div
                   style={{ clipPath: HEX_CLIP }}
-                  className="absolute -left-14 top-4 w-12 h-13 p-[2px] bg-[#BFE0BF] group-hover:bg-[#008000] transition-colors flex items-center justify-center drop-shadow-sm"
+                  className={`absolute -left-14 top-4 w-12 h-[52px] p-[2px] transition-all duration-200 flex items-center justify-center drop-shadow-sm ${
+                    isActive
+                      ? 'bg-[#008000] scale-110'
+                      : 'bg-[#BFE0BF] group-hover:bg-[#008000]'
+                  }`}
                 >
                   <div
                     style={{ clipPath: HEX_CLIP }}
-                    className="w-full h-full bg-white group-hover:bg-[#008000] text-[#008000] group-hover:text-white flex items-center justify-center transition-colors"
+                    className={`w-full h-full flex items-center justify-center transition-colors duration-200 ${
+                      isActive
+                        ? 'bg-[#008000] text-white'
+                        : 'bg-white group-hover:bg-[#008000] text-[#008000] group-hover:text-white'
+                    }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
@@ -272,13 +313,17 @@ export const JourneyTimelineSection: React.FC = () => {
                 <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#008000] mb-1">
                   0{idx + 1}
                 </div>
-                <h3 className="text-base font-bold text-[#111312] mb-1">
+                <h3
+                  className={`text-base font-bold mb-1 transition-colors ${
+                    isActive ? 'text-[#008000]' : 'text-[#111312]'
+                  }`}
+                >
                   {ch.title}
                 </h3>
                 <p className="text-xs text-[#525A55] leading-relaxed">
                   {ch.description}
                 </p>
-              </div>
+              </motion.button>
             );
           })}
         </div>

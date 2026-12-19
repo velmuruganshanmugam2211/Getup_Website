@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, ChevronDown, Phone, Mail, MapPin } from 'lucide-react';
 import { NAV_LINKS, BRAND_INFO } from '../../lib/constants';
 import { SERVICE_CATEGORIES, getServicesByCategory } from '../../data/servicesCatalog';
 import { Button } from '../common/Button';
+import { PdfIcon } from '../common/BrandIcons';
+import {
+  SERVICE_PROFILE_FILENAME,
+  SERVICE_PROFILE_PDF_PATH,
+} from '../services/DownloadServiceProfile';
 import { cn } from '../../lib/utils';
 import logoLight from '../../assets/brand/logo.svg';
 
@@ -16,6 +21,20 @@ interface MobileMenuProps {
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const [servicesExpanded, setServicesExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
@@ -74,37 +93,47 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                       />
                     </button>
 
-                    {servicesExpanded && (
-                      <div className="pl-2 pb-3 pt-1 space-y-4">
-                        {SERVICE_CATEGORIES.map((category) => (
-                          <div key={category.key} className="space-y-1.5">
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]">
-                              {category.label}
-                            </div>
-                            <div className="space-y-1 pl-2 border-l border-white/15">
-                              {getServicesByCategory(category.key).map((srv) => (
-                                <Link
-                                  key={srv.slug}
-                                  to={`/services/${srv.slug}`}
-                                  onClick={onClose}
-                                  className="block text-sm text-neutral-300 hover:text-white py-1"
-                                >
-                                  {srv.name}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                        <Link
-                          to="/services"
-                          onClick={onClose}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4ADE80] pt-1"
+                    <AnimatePresence initial={false}>
+                      {servicesExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
                         >
-                          <span>View All Services Overview</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    )}
+                          <div className="pl-2 pb-3 pt-1 space-y-4">
+                            {SERVICE_CATEGORIES.map((category) => (
+                              <div key={category.key} className="space-y-1.5">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]">
+                                  {category.label}
+                                </div>
+                                <div className="space-y-1 pl-2 border-l border-white/15">
+                                  {getServicesByCategory(category.key).map((srv) => (
+                                    <Link
+                                      key={srv.slug}
+                                      to={`/services/${srv.slug}`}
+                                      onClick={onClose}
+                                      className="block text-sm text-neutral-300 hover:text-white py-1"
+                                    >
+                                      {srv.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                            <Link
+                              to="/services"
+                              onClick={onClose}
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4ADE80] pt-1"
+                            >
+                              <span>View All Services Overview</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               }
@@ -127,10 +156,28 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
           </nav>
 
           {/* Bottom Contact & CTA */}
-          <div className="space-y-5 pt-4 border-t border-white/10">
-            <Button href="/contact" variant="primary" size="lg" className="w-full rounded-full" showArrow>
-              Get a Quote
-            </Button>
+          <div className="space-y-4 pt-4 border-t border-white/10">
+            <div className="space-y-2.5">
+              <Button
+                href="/contact"
+                onClick={onClose}
+                variant="primary"
+                size="lg"
+                className="w-full rounded-full"
+                showArrow
+              >
+                Get a Quote
+              </Button>
+              <a
+                href={SERVICE_PROFILE_PDF_PATH}
+                download={SERVICE_PROFILE_FILENAME}
+                onClick={onClose}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 hover:border-[#4ADE80] hover:text-[#4ADE80] px-5 py-3 text-sm font-semibold text-white transition-colors"
+              >
+                <PdfIcon className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                <span>Download Service Profile PDF</span>
+              </a>
+            </div>
 
             <div className="grid grid-cols-1 gap-2 text-xs text-neutral-400">
               <a href={`tel:${BRAND_INFO.phone}`} className="flex items-center space-x-2">

@@ -199,9 +199,10 @@ const OrbitLayer: React.FC<OrbitLayerProps> = ({
                 animate={reduceMotion ? undefined : { rotate: -dir }}
                 transition={{ duration, repeat: Infinity, ease: 'linear' }}
                 whileHover={{ scale: 1.18 }}
+                whileTap={{ scale: 1.15 }}
                 title={tool.name}
                 aria-label={tool.name}
-                className="w-13 h-13 sm:w-15 sm:h-15 rounded-full bg-white border border-[#E2E6E2] hover:border-[#008000]/60 shadow-[0_10px_26px_-8px_rgba(17,19,18,0.16)] flex items-center justify-center cursor-pointer transition-colors duration-150"
+                className="w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-white border border-[#E2E6E2] hover:border-[#008000]/60 shadow-[0_10px_26px_-8px_rgba(17,19,18,0.16)] flex items-center justify-center cursor-pointer transition-colors duration-150"
               >
                 {tool.renderLogo()}
               </motion.div>
@@ -229,53 +230,47 @@ export const TechStackSection: React.FC = () => {
           </h2>
         </div>
 
-        {/* Desktop & Tablet Zoomed 3-Layer Half-Circle Orbital Arc */}
-        <div className="hidden md:block relative h-[470px] lg:h-[510px] w-full max-w-[960px] mx-auto overflow-hidden select-none">
-          {/* Soft Radial Glow */}
-          <div className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-[#008000]/[0.05] blur-3xl" />
+        {/* All Breakpoints: Responsively Scaled 3-Layer Half-Circle Orbital Arc */}
+        <div className="relative h-[180px] min-[375px]:h-[210px] min-[480px]:h-[260px] sm:h-[340px] md:h-[420px] lg:h-[510px] w-full max-w-[960px] mx-auto overflow-hidden select-none">
+          {/* Scaled Orbital Stage keeping exact concentric geometry on every screen size */}
+          <div className="absolute left-1/2 bottom-0 w-[900px] h-[510px] -translate-x-1/2 origin-bottom scale-[0.35] min-[375px]:scale-[0.41] min-[480px]:scale-[0.52] sm:scale-[0.68] md:scale-[0.82] lg:scale-100">
+            {/* Soft Radial Glow */}
+            <div className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-[#008000]/[0.05] blur-3xl" />
 
-          {/* 3 Concentric Orbital Layers */}
-          <OrbitLayer
-            items={LAYER_3_LOGOS}
-            radius={405}
-            duration={95}
-            reduceMotion={shouldReduceMotion}
-          />
-          <OrbitLayer
-            items={LAYER_2_LOGOS}
-            radius={295}
-            duration={75}
-            reverse
-            reduceMotion={shouldReduceMotion}
-          />
-          <OrbitLayer
-            items={LAYER_1_LOGOS}
-            radius={185}
-            duration={55}
-            reduceMotion={shouldReduceMotion}
-          />
+            {/* 3 Concentric Orbital Layers */}
+            <OrbitLayer
+              items={LAYER_3_LOGOS}
+              radius={405}
+              duration={95}
+              reduceMotion={shouldReduceMotion}
+            />
+            <OrbitLayer
+              items={LAYER_2_LOGOS}
+              radius={295}
+              duration={75}
+              reverse
+              reduceMotion={shouldReduceMotion}
+            />
+            <OrbitLayer
+              items={LAYER_1_LOGOS}
+              radius={185}
+              duration={55}
+              reduceMotion={shouldReduceMotion}
+            />
+          </div>
 
-          {/* Center Semi-Circle Hub at Bottom */}
-          <div className="absolute left-1/2 bottom-0 -translate-x-1/2 z-20 w-56 h-28 rounded-t-full bg-[#F9FAF9] border border-b-0 border-[#D4DCD4] shadow-[0_-10px_32px_-12px_rgba(17,19,18,0.12)] flex flex-col items-center justify-center text-center px-6 pt-3">
-            <span className="text-2xl font-bold text-[#008000] leading-none">60+</span>
-            <span className="text-xs font-semibold text-[#111312] leading-snug mt-1">
-              Marketing, Creative &amp; Web Tools
+          {/* Center Semi-Circle Hub at Bottom (unscaled for crisp text on every screen) */}
+          <div className="absolute left-1/2 bottom-0 -translate-x-1/2 z-20 w-24 h-12 min-[375px]:w-28 min-[375px]:h-14 min-[480px]:w-36 min-[480px]:h-[72px] sm:w-44 sm:h-[88px] md:w-56 md:h-28 rounded-t-full bg-[#F9FAF9] border border-b-0 border-[#D4DCD4] shadow-[0_-10px_32px_-12px_rgba(17,19,18,0.12)] flex flex-col items-center justify-center text-center px-2 sm:px-6 pt-1.5 sm:pt-3">
+            <span className="text-sm min-[375px]:text-base sm:text-xl md:text-2xl font-bold text-[#008000] leading-none">
+              60+
+            </span>
+            <span className="text-[8px] min-[375px]:text-[9px] sm:text-[11px] md:text-xs font-semibold text-[#111312] leading-tight mt-0.5 sm:mt-1">
+              <span className="min-[480px]:hidden">Tools &amp; Tech</span>
+              <span className="hidden min-[480px]:inline">
+                Marketing, Creative &amp; Web Tools
+              </span>
             </span>
           </div>
-        </div>
-
-        {/* Mobile Compact Round Logo Grid */}
-        <div className="md:hidden pb-12 grid grid-cols-5 gap-3 justify-items-center">
-          {[...LAYER_1_LOGOS, ...LAYER_2_LOGOS.slice(0, 10)].map((tool) => (
-            <div
-              key={tool.name}
-              title={tool.name}
-              aria-label={tool.name}
-              className="w-13 h-13 rounded-full bg-[#F9FAF9] border border-[#E2E6E2] shadow-xs flex items-center justify-center"
-            >
-              {tool.renderLogo()}
-            </div>
-          ))}
         </div>
       </Container>
     </section>

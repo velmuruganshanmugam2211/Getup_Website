@@ -49,7 +49,7 @@ export const HeroEnterpriseBackground: React.FC = () => {
               }
         }
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-32 -left-24 w-[620px] h-[620px] rounded-full bg-[#008000]/30 blur-[140px] will-change-transform"
+        className="absolute -top-32 -left-24 w-[420px] h-[420px] sm:w-[620px] sm:h-[620px] rounded-full bg-[#008000]/30 blur-[90px] sm:blur-[140px] will-change-transform"
       />
 
       <motion.div
@@ -63,7 +63,7 @@ export const HeroEnterpriseBackground: React.FC = () => {
               }
         }
         transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-36 -right-24 w-[640px] h-[640px] rounded-full bg-[#00C853]/22 blur-[150px] will-change-transform"
+        className="absolute -bottom-36 -right-24 w-[440px] h-[440px] sm:w-[640px] sm:h-[640px] rounded-full bg-[#00C853]/22 blur-[96px] sm:blur-[150px] will-change-transform"
       />
 
       <motion.div
@@ -76,7 +76,7 @@ export const HeroEnterpriseBackground: React.FC = () => {
               }
         }
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px] rounded-full bg-[#008000]/25 blur-[150px] will-change-transform"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] sm:w-[780px] sm:h-[420px] rounded-full bg-[#008000]/25 blur-[96px] sm:blur-[150px] will-change-transform"
       />
 
       {/* Layer 2: Precision Enterprise Grid */}
