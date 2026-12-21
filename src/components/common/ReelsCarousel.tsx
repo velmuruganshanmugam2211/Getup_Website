@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Play, Pause, Volume2, VolumeX, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { WhatsAppIcon } from './BrandIcons';
 
@@ -333,11 +333,6 @@ export const ReelsCarousel: React.FC<ReelsCarouselProps> = ({ reels }) => {
     setUserPaused(false);
     setActiveIndex(idx);
   }, []);
-
-  const handlePrev = useCallback(() => {
-    setUserPaused(false);
-    setActiveIndex((prev) => (prev - 1 + reels.length) % reels.length);
-  }, [reels.length]);
 
   const handleNext = useCallback(() => {
     setUserPaused(false);
