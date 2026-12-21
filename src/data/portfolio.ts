@@ -1,7 +1,52 @@
-import video1 from '../assets/videos/1.mp4';
-import video2 from '../assets/videos/2.mp4';
-import video3 from '../assets/videos/3.mp4';
-import video4 from '../assets/videos/4.mp4';
+const VIDEO_MODULES = import.meta.glob<string>(
+  '../assets/videos/*.{mp4,webm,mov}',
+  { eager: true, import: 'default' }
+);
+
+const KNOWN_REEL_META: Record<
+  string,
+  { title: string; subCategory: string; homeSubtitle: string; description: string }
+> = {
+  '1': {
+    title: 'High-Reach Brand Reel',
+    subCategory: 'Content Creation & Editing',
+    homeSubtitle: 'Content Creation & Editing',
+    description: 'Vertical short-form brand reel crafted for maximum scroll-stopping retention and organic reach.',
+  },
+  '2': {
+    title: 'Commercial Promo Edit',
+    subCategory: 'Promotional Reels',
+    homeSubtitle: 'Content Creation & Editing',
+    description: 'Fast-paced commercial promotional edit combining dynamic transitions and product storytelling.',
+  },
+  '3': {
+    title: 'Product Showcase Reel',
+    subCategory: 'Product Video',
+    homeSubtitle: 'Content Creation & Editing',
+    description: 'Product-focused vertical reel engineered to highlight key features and drive buyer interest.',
+  },
+  '4': {
+    title: 'Sales-Focused Ad Reel',
+    subCategory: 'Paid Ad Creative',
+    homeSubtitle: 'Content Creation & Editing',
+    description: 'Conversion-oriented advertisement reel tailored for Meta Ads and Instagram Reels campaigns.',
+  },
+  '5': {
+    title: 'Personal Branding Reel',
+    subCategory: 'Personal Presence & Editing',
+    homeSubtitle: 'Personal Presence & Editing',
+    description: 'Authentic personal branding reel built for audience connection, authority, and organic reach.',
+  },
+};
+
+const formatReelTitle = (baseName: string, index: number): string => {
+  if (/^\d+$/.test(baseName)) {
+    return `Brand Reel ${String(index + 1).padStart(2, '0')}`;
+  }
+  return baseName
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+};
 
 export type PortfolioFilterCategory =
   | 'ALL'
@@ -237,56 +282,38 @@ export const PORTFOLIO_POSTERS: PortfolioItem[] = [
   ...socialMediaPosters,
 ];
 
-export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
-  {
-    id: 'reel-01',
-    title: 'High-Reach Brand Reel',
-    category: 'REELS & VIDEOS',
-    subCategory: 'Content Creation & Editing',
-    type: 'video',
-    videoUrl: video1,
-    instagramUrl: GETUP_INSTAGRAM_URL,
-    description: 'Vertical short-form brand reel crafted for maximum scroll-stopping retention and organic reach.',
-    aspectRatio: '9/16',
-    client: 'Getup Creative Studio',
-  },
-  {
-    id: 'reel-02',
-    title: 'Commercial Promo Edit',
-    category: 'REELS & VIDEOS',
-    subCategory: 'Promotional Reels',
-    type: 'video',
-    videoUrl: video2,
-    instagramUrl: GETUP_INSTAGRAM_URL,
-    description: 'Fast-paced commercial promotional edit combining dynamic transitions and product storytelling.',
-    aspectRatio: '9/16',
-    client: 'Getup Creative Studio',
-  },
-  {
-    id: 'reel-03',
-    title: 'Product Showcase Reel',
-    category: 'REELS & VIDEOS',
-    subCategory: 'Product Video',
-    type: 'video',
-    videoUrl: video3,
-    instagramUrl: GETUP_INSTAGRAM_URL,
-    description: 'Product-focused vertical reel engineered to highlight key features and drive buyer interest.',
-    aspectRatio: '9/16',
-    client: 'Getup Creative Studio',
-  },
-  {
-    id: 'reel-04',
-    title: 'Sales-Focused Ad Reel',
-    category: 'REELS & VIDEOS',
-    subCategory: 'Paid Ad Creative',
-    type: 'video',
-    videoUrl: video4,
-    instagramUrl: GETUP_INSTAGRAM_URL,
-    description: 'Conversion-oriented advertisement reel tailored for Meta Ads and Instagram Reels campaigns.',
-    aspectRatio: '9/16',
-    client: 'Getup Creative Studio',
-  },
-];
+export const PORTFOLIO_VIDEOS: PortfolioItem[] = Object.entries(VIDEO_MODULES)
+  .sort(([pathA], [pathB]) => {
+    const nameA = pathA.split('/').pop()?.replace(/\.[^.]+$/, '') ?? pathA;
+    const nameB = pathB.split('/').pop()?.replace(/\.[^.]+$/, '') ?? pathB;
+    return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+  })
+  .map(([path, videoUrl], idx) => {
+    const fileName = path.split('/').pop() ?? `${idx + 1}`;
+    const baseName = fileName.replace(/\.[^.]+$/, '');
+    const meta = KNOWN_REEL_META[baseName];
+    const num = String(idx + 1).padStart(2, '0');
+
+    return {
+      id: `reel-${num}-${baseName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      title: meta?.title ?? formatReelTitle(baseName, idx),
+      category: 'REELS & VIDEOS',
+      subCategory: meta?.subCategory ?? 'Content Creation & Editing',
+      type: 'video',
+      videoUrl,
+      instagramUrl: GETUP_INSTAGRAM_URL,
+      description:
+        meta?.description ??
+        'Vertical short-form reel crafted for retention, organic reach, and brand growth.',
+      aspectRatio: '9/16',
+      client: 'Getup Creative Studio',
+    };
+  });
+
+export const getHomeSubtitleForVideo = (item: PortfolioItem): string => {
+  const match = Object.values(KNOWN_REEL_META).find((m) => m.title === item.title);
+  return match?.homeSubtitle ?? item.subCategory;
+};
 
 export const ALL_PORTFOLIO_ITEMS: PortfolioItem[] = [
   ...PORTFOLIO_POSTERS,
