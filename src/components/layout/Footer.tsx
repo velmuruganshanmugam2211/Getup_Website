@@ -14,6 +14,7 @@ import { BRAND_INFO, NAV_LINKS } from '../../lib/constants';
 import { SERVICE_CATEGORIES, getServicesByCategory } from '../../data/servicesCatalog';
 import { Container } from '../common/Container';
 import logoLight from '../../assets/brand/logo.svg';
+import { FooterBrandShowcase } from './FooterBrandShowcase';
 
 export const Footer: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -203,6 +204,9 @@ export const Footer: React.FC = () => {
             </a>
           </div>
         </div>
+
+        {/* Monumental GETUP Wordmark & Service Chip-Down Showcase */}
+        <FooterBrandShowcase />
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">

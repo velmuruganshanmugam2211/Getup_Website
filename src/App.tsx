@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { ChristmasBanner } from './components/layout/ChristmasBanner';
+import { NewYearBanner } from './components/layout/NewYearBanner';
 import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -30,7 +30,7 @@ import { ToastProvider } from './design-system';
 
 const SiteLayout: React.FC = () => (
   <div className="flex flex-col min-h-screen bg-white text-[#111312] antialiased selection:bg-[#008000] selection:text-white">
-    <ChristmasBanner />
+    <NewYearBanner />
     <TopBar />
     <Navbar />
     <div className="flex-grow">

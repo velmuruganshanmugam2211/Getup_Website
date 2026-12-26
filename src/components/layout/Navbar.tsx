@@ -18,7 +18,7 @@ import logoDark from '../../assets/brand/logo-dark.svg';
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [topOffset, setTopOffset] = useState(68);
+  const [topOffset, setTopOffset] = useState(84);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [prevPath, setPrevPath] = useState('');
@@ -36,7 +36,7 @@ export const Navbar: React.FC = () => {
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
     setIsScrolled(latest > 12);
-    setTopOffset(Math.max(0, 68 - latest));
+    setTopOffset(Math.max(0, 84 - latest));
 
     if (megaMenuOpen || mobileMenuOpen) {
       setIsHidden(false);
@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
     const syncOffset = () => {
       const y = window.scrollY;
       setIsScrolled(y > 12);
-      setTopOffset(Math.max(0, 68 - y));
+      setTopOffset(Math.max(0, 84 - y));
     };
     syncOffset();
     window.addEventListener('resize', syncOffset, { passive: true });
@@ -170,9 +170,9 @@ export const Navbar: React.FC = () => {
                     )}
                   >
                     {link.name}
-                    {isActive && (
+                    {/* {isActive && (
                       <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#008000] rounded-full" />
-                    )}
+                    )} */}
                   </Link>
                 );
               })}
@@ -185,7 +185,6 @@ export const Navbar: React.FC = () => {
                 download={SERVICE_PROFILE_FILENAME}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#D4DDD4] bg-white px-3.5 py-2 text-xs font-semibold text-[#111312] hover:border-[#008000] hover:text-[#008000] hover:bg-[#F3F9F3] transition-colors whitespace-nowrap"
               >
-                <PdfIcon className="w-3.5 h-3.5 text-[#008000] shrink-0" />
                 <span>Download PDF</span>
               </a>
               <Button href="/contact" variant="primary" size="sm" showArrow className="rounded-full">

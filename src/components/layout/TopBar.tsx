@@ -70,9 +70,6 @@ export const TopBar: React.FC = () => {
             <div className="hidden sm:inline-flex items-center gap-1.5 shrink-0">
               <Clock className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
               <span className="tabular-nums">{istTime}</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider">
-                IST
-              </span>
             </div>
 
             <span className="hidden lg:inline-block h-3 w-[1px] bg-white/20" />
